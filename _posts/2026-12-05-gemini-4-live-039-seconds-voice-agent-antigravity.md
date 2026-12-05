@@ -1,5 +1,5 @@
 ---
-title: "0.39 秒开口"：Gemini 4 Live 把语音 Agent 的延迟打下来了，真正的变化在 Antigravity 里
+title: '"0.39 秒开口"：Gemini 4 Live 把语音 Agent 的延迟打下来了，真正的变化在 Antigravity 里'
 date: 2026-12-05 08:38:00 +0800
 tags: [AI, Agent, Gemini, 语音]
 description: Google 12 月 2 日发布 Gemini 4 Live 和 Live Translate，首音延迟压到 0.39 秒；但对程序员来说，更值得看的是 Antigravity 的语音模式——Agent 第一次能边干活边听你说话了。
