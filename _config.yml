@@ -48,6 +48,22 @@ defaults:
     values:
       layout: "post"
 
+  -
+    scope:
+      path: "labs"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "labs.md"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "SECURITY.md"
+    values:
+      sitemap: false
+
 # Conversion
 highlighter: rouge
 
