@@ -101,6 +101,8 @@ video {
 
 /* 站点头：4px 墨线 + 信号橙收尾 */
 .site-header {
+  position: relative;
+  z-index: 40;
   border-bottom: 3px solid var(--text);
 }
 
@@ -138,37 +140,123 @@ video {
   color: var(--text-2);
 }
 
-.site-nav ul {
+.site-nav > ul {
   display: flex;
   flex-wrap: wrap;
-  gap: .25rem 1.25rem;
+  align-items: center;
+  gap: .5rem 1.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.site-nav a {
+.site-nav > ul > li > a,
+.nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
   font-family: var(--font-mono);
   color: var(--text);
+  background: transparent;
   font-size: .85rem;
   font-weight: 700;
+  line-height: 1.5;
   letter-spacing: .08em;
   border: 2px solid var(--text);
   border-radius: 4px;
   padding: .25rem .8rem;
+  cursor: pointer;
 }
 
-.site-nav a:hover {
+.site-nav > ul > li > a:hover,
+.nav-dropdown-toggle:hover,
+.nav-dropdown:hover > .nav-dropdown-toggle,
+.nav-dropdown:focus-within > .nav-dropdown-toggle,
+.nav-dropdown.open > .nav-dropdown-toggle {
   color: #fffdf8;
   background: var(--accent);
   border-color: var(--accent);
   text-decoration: none;
 }
 
-.site-nav a[aria-current="page"] {
+.site-nav > ul > li > a[aria-current="page"] {
   color: #fffdf8;
   background: var(--accent);
   border-color: var(--accent);
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-caret {
+  display: inline-block;
+  font-size: .75rem;
+  line-height: 1;
+  transition: transform .18s;
+}
+
+.nav-dropdown:hover .nav-caret,
+.nav-dropdown:focus-within .nav-caret,
+.nav-dropdown.open .nav-caret {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: .5rem;
+  min-width: 13.5rem;
+  z-index: 60;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu,
+.nav-dropdown.open .nav-dropdown-menu {
+  display: block;
+}
+
+.nav-dropdown-panel {
+  border: 2px solid var(--text);
+  border-left: 6px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: .35rem;
+}
+
+.nav-dropdown-panel a {
+  display: block;
+  padding: .5rem .75rem;
+  border-radius: 3px;
+  color: var(--text);
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+
+.nav-dropdown-panel a:hover,
+.nav-dropdown-panel a:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.nav-dropdown-title {
+  display: block;
+  font-size: .9rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.nav-dropdown-desc {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-top: .15rem;
 }
 
 /* 主体 */
@@ -338,86 +426,6 @@ main.wrap {
   height: .6rem;
   background: var(--accent);
   margin-right: .5rem;
-}
-
-/* 小游戏入口卡片 */
-.games {
-  margin-bottom: 3rem;
-}
-
-.game-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 1.5rem;
-}
-
-.game-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  border: 2px solid var(--text);
-  border-left: 8px solid var(--accent);
-  background: var(--surface);
-  padding: 1.5rem;
-  color: var(--text);
-  transition: background .2s, transform .2s;
-}
-
-.game-card:hover {
-  background: var(--accent-soft);
-  color: var(--text);
-  text-decoration: none;
-  transform: translateY(-2px);
-}
-
-.game-info {
-  min-width: 0;
-}
-
-.game-meta {
-  font-family: var(--font-mono);
-  color: var(--accent);
-  font-size: .8rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  margin: 0 0 .4rem;
-}
-
-.game-card h3 {
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: -.01em;
-  margin: 0 0 .35rem;
-}
-
-.game-desc {
-  color: var(--text-2);
-  font-size: .95rem;
-  margin: 0;
-}
-
-.game-cta {
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: .85rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  color: var(--text);
-  border: 2px solid var(--text);
-  border-radius: 4px;
-  padding: .45rem 1rem;
-  white-space: nowrap;
-  transition: background .2s, border-color .2s, color .2s;
-}
-
-.game-card:hover .game-cta {
-  color: #fffdf8;
-  background: var(--accent);
-  border-color: var(--accent);
 }
 
 /* 文章列表：编辑网格卡片 + 首篇通栏特写 */
@@ -1037,17 +1045,6 @@ pre code {
   .post-list h3 {
     font-size: 1.2rem;
     padding-right: 1.5rem;
-  }
-
-  .game-card {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1.25rem;
-    gap: 1rem;
-  }
-
-  .game-card h3 {
-    font-size: 1.25rem;
   }
 
   .about {

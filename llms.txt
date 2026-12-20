@@ -9,7 +9,7 @@ permalink: /llms.txt
 
 - [首页]({{ site.url }}/)
 - [关于]({{ site.url }}/about/)
-- [实验室]({{ site.url }}/labs/)
+- [断桥夜游 · 双鲤争月（小游戏）]({{ site.url }}/games/duanqiao-yeyou/)
 - [标签]({{ site.url }}/tags/)
 - [RSS 订阅]({{ site.url }}/feed.xml)
 

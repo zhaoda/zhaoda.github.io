@@ -5,10 +5,49 @@
       <ul>
         <li><a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>首页</a></li>
         <li><a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>关于</a></li>
-        <li><a href="/labs/" {% if page.url == '/labs/' %}aria-current="page"{% endif %}>实验室</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">小游戏<span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-dropdown-menu" role="menu">
+            <div class="nav-dropdown-panel">
+              <a role="menuitem" href="/games/duanqiao-yeyou/" target="_blank" rel="noopener">
+                <span class="nav-dropdown-title">断桥夜游 · 双鲤争月</span>
+                <span class="nav-dropdown-desc">双人 3D 锦鲤追月</span>
+              </a>
+            </div>
+          </div>
+        </li>
         <li><a href="/tags/" {% if page.url == '/tags/' %}aria-current="page"{% endif %}>标签</a></li>
         <li><a href="/feed.xml">RSS</a></li>
       </ul>
     </nav>
   </div>
 </header>
+<script>
+(function() {
+  var dd = document.querySelector('.nav-dropdown');
+  if (!dd) return;
+  var btn = dd.querySelector('.nav-dropdown-toggle');
+  function setOpen(open) {
+    dd.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    setOpen(!dd.classList.contains('open'));
+  });
+  dd.querySelectorAll('.nav-dropdown-menu a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      setOpen(false);
+    });
+  });
+  document.addEventListener('click', function(e) {
+    if (!dd.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      setOpen(false);
+      btn.blur();
+    }
+  });
+})();
+</script>
