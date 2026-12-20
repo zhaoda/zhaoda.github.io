@@ -340,6 +340,86 @@ main.wrap {
   margin-right: .5rem;
 }
 
+/* 小游戏入口卡片 */
+.games {
+  margin-bottom: 3rem;
+}
+
+.game-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.game-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border: 2px solid var(--text);
+  border-left: 8px solid var(--accent);
+  background: var(--surface);
+  padding: 1.5rem;
+  color: var(--text);
+  transition: background .2s, transform .2s;
+}
+
+.game-card:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.game-info {
+  min-width: 0;
+}
+
+.game-meta {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin: 0 0 .4rem;
+}
+
+.game-card h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  margin: 0 0 .35rem;
+}
+
+.game-desc {
+  color: var(--text-2);
+  font-size: .95rem;
+  margin: 0;
+}
+
+.game-cta {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--text);
+  border: 2px solid var(--text);
+  border-radius: 4px;
+  padding: .45rem 1rem;
+  white-space: nowrap;
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.game-card:hover .game-cta {
+  color: #fffdf8;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 /* 文章列表：编辑网格卡片 + 首篇通栏特写 */
 .post-list {
   list-style: none;
@@ -957,6 +1037,17 @@ pre code {
   .post-list h3 {
     font-size: 1.2rem;
     padding-right: 1.5rem;
+  }
+
+  .game-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .game-card h3 {
+    font-size: 1.25rem;
   }
 
   .about {
