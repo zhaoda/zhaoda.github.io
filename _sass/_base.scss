@@ -165,6 +165,9 @@ video {
   border: 2px solid var(--text);
   border-radius: 4px;
   padding: .25rem .8rem;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
   cursor: pointer;
 }
 
