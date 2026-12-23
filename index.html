@@ -5,123 +5,98 @@ image: /assets/image/avatar.jpg
 
 {% if paginator.page == 1 %}
 <section class="hero">
-  <span class="hero-ghost" aria-hidden="true">赵</span>
-  <span class="hero-vertical" aria-hidden="true">智能体时代 · 每日一更</span>
-  <div class="hero-main">
-    <p class="hero-eyebrow">AI · AGENT · DEV TOOLS — DAILY</p>
-    <h1><span class="ch" style="animation-delay:0.00s">代</span><span class="ch" style="animation-delay:0.07s">码</span><span class="ch" style="animation-delay:0.14s">、</span><span class="ch" style="animation-delay:0.21s">智</span><span class="ch" style="animation-delay:0.28s">能</span><span class="ch" style="animation-delay:0.35s">体</span><span class="ch" style="animation-delay:0.42s">与</span><span class="ch" style="animation-delay:0.49s">人</span><span class="seal" aria-hidden="true"></span></h1>
-    <p>一名程序员的个人博客，记录 AI、AI Agent 与编程工具的实战思考。海外最新动态，每日一篇，翻译重写、观点自备。</p>
-    <div class="hero-stats">
-      <div><b>{{ site.posts.size }}</b><span>已发布文章</span></div>
-      <div><b>{{ site.tags.size }}</b><span>主题标签</span></div>
-      <div><b>{{ site.posts.first.date | date: '%m-%d' }}</b><span>最近更新</span></div>
-    </div>
+  <p class="hero-kicker">每 日 一 篇</p>
+  <h1>代码、智能体与人<span class="seal" aria-hidden="true">赵</span></h1>
+  <p class="hero-sub">一名程序员的个人博客<br>记录 AI 与编程工具的实战思考</p>
+  <div class="hero-rule" aria-hidden="true"></div>
+  <div class="hero-actions">
+    <a href="/archive/">全部归档</a>
+    <a href="#" id="random-post">随机读一篇</a>
+    <a href="/feed.xml">订阅 RSS</a>
   </div>
-  <div class="hero-side">
-    <aside class="headline-card" aria-label="今日头条">
-      <p class="headline-label"><span class="status-dot" aria-hidden="true"></span>今日头条 · LATEST</p>
-      <h2><a href="{{ site.posts.first.url }}">{{ site.posts.first.title }}</a></h2>
-      {% assign headline_desc = site.posts.first.description | default: site.posts.first.excerpt %}
-      <p>{{ headline_desc | strip_html | strip_newlines | truncate: 110 }}</p>
-      <p class="headline-meta">{{ site.posts.first.date | date: '%Y-%m-%d' }} · 每日更新</p>
-    </aside>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="/archive/">全部归档</a>
-      <button class="btn" type="button" id="random-post">随机读一篇</button>
-      <a class="btn" href="/feed.xml">RSS 订阅</a>
-    </div>
-  </div>
+  <p class="hero-stats">已发布 {{ site.posts.size }} 篇 · 主题 {{ site.tags.size }} 个 · 始于二〇〇九</p>
 </section>
 
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    {% for post in site.posts limit: 5 %}<span><i>◆</i>{{ post.title | truncate: 24 }}</span>{% endfor %}
-    <span><i>◆</i>代码、智能体与人</span>
-    {% for post in site.posts limit: 5 %}<span><i>◆</i>{{ post.title | truncate: 24 }}</span>{% endfor %}
-    <span><i>◆</i>代码、智能体与人</span>
-  </div>
-</div>
-
-{% assign tag_sizes = "" | split: "" %}
-{% for tag in site.tags %}
-  {% assign entry = tag[1].size | plus: 1000 | append: "|" | append: tag[0] %}
-  {% assign tag_sizes = tag_sizes | push: entry %}
-{% endfor %}
-{% assign tag_sizes = tag_sizes | sort | reverse %}
-<nav class="topic-row" aria-label="热门主题">
-  <span class="topic-label">热门主题</span>
-  {% for entry in tag_sizes limit: 8 %}
-    {% assign parts = entry | split: "|" %}
-    {% assign tag_name = parts[1] %}
-    <a class="topic-chip" href="/tags/#{{ tag_name | cgi_escape }}">{{ tag_name }}<b>{{ site.tags[tag_name].size }}</b></a>
-  {% endfor %}
-</nav>
+{% assign latest = site.posts.first %}
+<section class="featured" aria-label="今日头条">
+  <p class="tag">今 日 头 条</p>
+  <h2><a href="{{ latest.url }}">{{ latest.title }}</a></h2>
+  {% assign latest_desc = latest.description | default: latest.excerpt %}
+  <p>{{ latest_desc | strip_html | strip_newlines | truncate: 130 }}</p>
+  <p class="meta"><span class="cn-date" data-date="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%Y 年 %m 月 %d 日' }}</span>{% if latest.tags.first %} · {{ latest.tags.first }}{% endif %}</p>
+</section>
 {% endif %}
 
 <section aria-labelledby="latest-heading">
   <div class="section-head">
-    <span class="section-ghost" aria-hidden="true">LATEST</span>
-    <h2 class="section-title" id="latest-heading">{% if paginator.page == 1 %}最新文章{% else %}文章列表 · 第 {{ paginator.page }} 页{% endif %}</h2>
-    <a href="/archive/">按年份归档 →</a>
+    <h2 class="section-title" id="latest-heading">{% if paginator.page == 1 %}近 作{% else %}文 章{% endif %}</h2>
+    <p class="section-sub">第 {{ paginator.page }} 页 · 共 {{ paginator.total_pages }} 页</p>
   </div>
-  <ol class="post-list">
+  <ul class="post-list">
     {% for post in paginator.posts %}
-      <li class="reveal{% if paginator.page == 1 and forloop.first %} featured{% endif %}">
-        <article>
-          <p class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time></p>
-          <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
-          {% assign desc = post.description | default: post.excerpt %}
-          {% if desc %}
-          <p class="post-desc">{{ desc | strip_html | strip_newlines | truncate: 100 }}</p>
-          {% endif %}
-          {% if post.tags and post.tags.size > 0 %}
-          <ul class="card-tags" aria-label="标签">
-            {% for tag in post.tags limit: 3 %}
-            <li><a href="/tags/#{{ tag | cgi_escape }}">{{ tag }}</a></li>
-            {% endfor %}
-          </ul>
-          {% endif %}
-        </article>
-      </li>
-    {% endfor %}
-  </ol>
-
-  {% if paginator.total_pages > 1 %}
-  <nav class="pager" aria-label="分页">
-    {% if paginator.previous_page %}
-      <a href="{{ paginator.previous_page_path }}" aria-label="上一页">←</a>
-    {% endif %}
-    {% for page_num in (1..paginator.total_pages) %}
-      {% if page_num == paginator.page %}
-        <span class="current" aria-current="page">{{ page_num }}</span>
-      {% elsif page_num == 1 %}
-        <a href="/">{{ page_num }}</a>
-      {% else %}
-        <a href="/page{{ page_num }}/">{{ page_num }}</a>
+    {% unless paginator.page == 1 and forloop.first %}
+    <li>
+      <p class="post-date"><span class="cn-date" data-date="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y 年 %m 月 %d 日' }}</span></p>
+      <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+      {% assign desc = post.description | default: post.excerpt %}
+      <p class="post-desc">{{ desc | strip_html | strip_newlines | truncate: 90 }}</p>
+      {% if post.tags.size > 0 %}
+      <p class="card-tags">{% for tag in post.tags limit: 3 %}<a href="/tags/#{{ tag | cgi_escape }}">{{ tag }}</a>{% endfor %}</p>
       {% endif %}
+    </li>
+    {% endunless %}
     {% endfor %}
-    {% if paginator.next_page %}
-      <a href="{{ paginator.next_page_path }}" aria-label="下一页">→</a>
-    {% endif %}
-    <a class="pager-archive" href="/archive/">全部 {{ site.posts.size }} 篇归档</a>
-  </nav>
-  {% endif %}
-</section>
-
-{% if paginator.page == 1 %}
-<section class="about" aria-labelledby="about-heading">
-  <div>
-    <h2 id="about-heading">关于赵达</h2>
-    <p>程序员，关注 AI Agent 工具与研发工程。这个博客每日一篇：追踪海外 AI 最新动态，汇总翻译、独立判断，不搬运、不编造。旧文章都在<a href="/archive/">归档</a>里，按年份和<a href="/tags/">标签</a>都能找到。</p>
-  </div>
-  <ul class="about-links">
-    <li><a href="https://github.com/zhaoda" target="_blank" rel="noopener">GitHub · zhaoda</a></li>
-    <li><a href="/about/">关于我</a></li>
-    <li><a href="/feed.xml">RSS 订阅</a></li>
-    <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
   </ul>
 </section>
+
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="文章分页">
+  {% if paginator.previous_page %}
+  <a href="{{ paginator.previous_page_path }}">上一页</a>
+  {% endif %}
+  {% for page_num in (1..paginator.total_pages) %}
+    {% if page_num == paginator.page %}
+    <span class="current" aria-current="page">{{ page_num }}</span>
+    {% elsif page_num == 1 %}
+    <a href="/">{{ page_num }}</a>
+    {% else %}
+    <a href="{{ site.paginate_path | replace: ':num', page_num }}">{{ page_num }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if paginator.next_page %}
+  <a href="{{ paginator.next_page_path }}">下一页</a>
+  {% endif %}
+  <a class="archive-link" href="/archive/">全部归档 →</a>
+</nav>
+{% endif %}
+
+{% if paginator.page == 1 %}
+{% assign tag_sizes = "" | split: "" %}
+{% for tag in site.tags %}
+  {% assign padded = tag[1].size | plus: 1000 %}
+  {% assign entry = padded | append: "|" | append: tag[0] %}
+  {% assign tag_sizes = tag_sizes | push: entry %}
+{% endfor %}
+{% assign tag_sizes = tag_sizes | sort | reverse %}
+<section class="topics" aria-label="热门主题">
+  <b>热门主题</b>
+  {% for entry in tag_sizes limit: 8 %}
+    {% assign parts = entry | split: "|" %}
+    {% assign tag_name = parts[1] %}
+    <a href="/tags/#{{ tag_name | cgi_escape }}">{{ tag_name }}<sup>{{ site.tags[tag_name].size }}</sup></a>{% unless forloop.last %} · {% endunless %}
+  {% endfor %}
+</section>
+
+<section class="about" aria-label="关于本站">
+  <h2>关 于 本 站</h2>
+  <p>赵达，程序员。白天在腾讯做 AI Native 组织变革，夜里写这个博客——每日一篇，追踪海外 AI 与智能体的最新动态，翻译重写，观点自备。代码、智能体与人，是这三者之间的全部故事。</p>
+  <div class="about-links">
+    <a href="/about/">关于我</a>
+    <a href="/archive/">全部文章</a>
+    <a href="{{ site.github_url }}" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+{% endif %}
 
 {% include ad.html %}
 
@@ -130,9 +105,9 @@ image: /assets/image/avatar.jpg
   var btn = document.getElementById('random-post');
   if (!btn) return;
   var urls = [{% for post in site.posts %}"{{ post.url }}"{% unless forloop.last %},{% endunless %}{% endfor %}];
-  btn.addEventListener('click', function() {
-    window.location.href = urls[Math.floor(Math.random() * urls.length)];
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    if (urls.length) window.location.href = urls[Math.floor(Math.random() * urls.length)];
   });
 })();
 </script>
-{% endif %}
