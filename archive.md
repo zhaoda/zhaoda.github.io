@@ -26,3 +26,4 @@ description: 赵达的个人博客全部文章归档，按年份整理：AI、AI
 </section>
 {% endfor %}
 
+{% include ad.html %}
