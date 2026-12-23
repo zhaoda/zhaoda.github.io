@@ -9,19 +9,19 @@ layout: default
     }
   </style>
 </noscript>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
   <header class="post-header">
-    <p class="post-kicker">Log Entry</p>
+    <p class="post-kicker">DAILY LOG · {{ page.date | date: '%Y-%m-%d' }}</p>
     <h1 itemprop="headline">{{ page.title }}</h1>
   </header>
   <div class="post-layout">
     <aside class="post-rail">
       <p class="post-meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%Y年%m月%d日' }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%Y年%m月%d日' }}</time><br>
         {% assign chars = content | strip_html | strip_newlines | size %}
         {% assign minutes = chars | divided_by: 400 | plus: 1 %}
-        <span aria-hidden="true"> · </span>约 {{ minutes }} 分钟
-        <span aria-hidden="true"> · </span><a href="/" itemprop="author">{{ site.name }}</a>
+        约 {{ minutes }} 分钟 · <a href="/" itemprop="author">{{ site.name }}</a>
       </p>
       {% if page.tags and page.tags.size > 0 %}
       <ul class="post-tags" aria-label="标签">
@@ -30,12 +30,53 @@ layout: default
         {% endfor %}
       </ul>
       {% endif %}
+      <nav class="toc" id="toc" aria-label="本文目录" hidden>
+        <p>本文目录</p>
+        <ol id="toc-list"></ol>
+      </nav>
       <a class="back-home" href="/">← 返回首页</a>
     </aside>
     <div class="post-body" itemprop="articleBody">
       {{ content }}
     </div>
   </div>
+
+  {% comment %} 相关阅读：共享标签越多越靠前，最多 4 篇 {% endcomment %}
+  {% assign related_urls = "" | split: "" %}
+  {% assign related_posts = "" | split: "" %}
+  {% for threshold in (1..3) reversed %}
+    {% for post in site.posts %}
+      {% if post.url != page.url and related_posts.size < 4 %}
+        {% assign shared = 0 %}
+        {% for tag in post.tags %}
+          {% if page.tags contains tag %}{% assign shared = shared | plus: 1 %}{% endif %}
+        {% endfor %}
+        {% if shared >= threshold %}
+          {% unless related_urls contains post.url %}
+          {% assign related_urls = related_urls | push: post.url %}
+          {% assign related_posts = related_posts | push: post %}
+          {% endunless %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+  {% if related_posts.size > 0 %}
+  <section class="related" aria-labelledby="related-heading">
+    <div class="section-head">
+      <h2 class="section-title" id="related-heading">相关阅读</h2>
+      <a href="/archive/">全部归档 →</a>
+    </div>
+    <ul class="related-grid">
+      {% for post in related_posts %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+        <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   <footer class="post-footer">
     <nav class="post-nav" aria-label="上下篇">
       {% if page.previous %}
@@ -49,3 +90,44 @@ layout: default
     {% include disqus.html %}
   </footer>
 </article>
+<script>
+(function() {
+  // 阅读进度条
+  var bar = document.getElementById('reading-progress');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 目录：从正文 h2 生成
+  var body = document.querySelector('.post-body');
+  var toc = document.getElementById('toc');
+  var list = document.getElementById('toc-list');
+  if (body && toc && list) {
+    var heads = body.querySelectorAll('h2');
+    if (heads.length >= 2) {
+      heads.forEach(function(h, i) {
+        if (!h.id) h.id = 'section-' + (i + 1);
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      toc.hidden = false;
+    }
+  }
+
+  // 正文图片懒加载
+  if (body) {
+    body.querySelectorAll('img').forEach(function(img) {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+    });
+  }
+})();
+</script>
