@@ -63,12 +63,13 @@ layout: default
   {% if related_posts.size > 0 %}
   <section class="related" aria-labelledby="related-heading">
     <div class="section-head">
+      <span class="section-ghost" aria-hidden="true">RELATED</span>
       <h2 class="section-title" id="related-heading">相关阅读</h2>
       <a href="/archive/">全部归档 →</a>
     </div>
     <ul class="related-grid">
       {% for post in related_posts %}
-      <li>
+      <li class="reveal">
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
         <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
       </li>
@@ -120,6 +121,30 @@ layout: default
       });
       toc.hidden = false;
     }
+  }
+
+
+  // 目录当前章节高亮
+  if (body && toc && 'IntersectionObserver' in window) {
+    var tocLinks = list.querySelectorAll('a');
+    var byId = {};
+    tocLinks.forEach(function(a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) {
+        if (en.isIntersecting) {
+          tocLinks.forEach(function(a) {
+            a.classList.remove('active');
+            a.parentNode.classList.remove('active');
+          });
+          var link = byId[en.target.id];
+          if (link) {
+            link.classList.add('active');
+            link.parentNode.classList.add('active');
+          }
+        }
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    body.querySelectorAll('h2').forEach(function(h) { spy.observe(h); });
   }
 
   // 正文图片懒加载
