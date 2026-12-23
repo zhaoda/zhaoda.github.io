@@ -1498,3 +1498,602 @@ pre code {
     transition: none !important;
   }
 }
+
+
+/* ============================================================
+   大胆层 v2（2026-12-23）：大师手笔 —— 竖排、巨字、破格网格、
+   滚动字幕、卡片反色、描边幽灵字、滚动显现。覆盖在 v1 之上。
+   ============================================================ */
+
+body {
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--seal);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c3cbdd;
+  border-radius: 5px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* 顶部信息条 */
+.topbar {
+  background: var(--ink);
+  color: #aeb8cf;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+.topbar .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: .45rem;
+  padding-bottom: .45rem;
+}
+
+.topbar a {
+  color: #dbe4f5;
+}
+
+.topbar a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.topbar .topbar-mid {
+  color: #7e8cab;
+}
+
+/* Hero v2：蓝图网格 + 幽灵巨字 + 竖排题签 + 逐字升起 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 3.2rem;
+  background-image:
+    linear-gradient(rgba(30, 64, 216, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 64, 216, .055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center top;
+}
+
+.hero-ghost {
+  position: absolute;
+  right: -3rem;
+  top: -4.5rem;
+  font-family: var(--font-display);
+  font-size: 21rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #e6ebf5;
+  -webkit-text-stroke: 1.5px #d3dcee;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-main,
+.hero-side {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: clamp(3.4rem, 10vw, 7.6rem);
+  line-height: 1.08;
+}
+
+.hero h1 .ch {
+  display: inline-block;
+  animation: char-rise .9s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes char-rise {
+  from {
+    opacity: 0;
+    transform: translateY(.45em) rotate(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.hero-vertical {
+  position: absolute;
+  left: -2.6rem;
+  top: 3.4rem;
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .55em;
+  color: var(--text-2);
+  border-left: 1px solid var(--line);
+  padding-left: .8rem;
+  z-index: 1;
+}
+
+.hero-vertical::before {
+  content: "";
+  display: block;
+  width: .7rem;
+  height: .7rem;
+  background: var(--seal);
+  margin-bottom: 1rem;
+}
+
+.headline-card {
+  transition: transform .35s cubic-bezier(.16, 1, .3, 1), box-shadow .35s;
+}
+
+.headline-card:hover {
+  transform: translateY(-5px) rotate(-.6deg);
+  box-shadow: 0 24px 48px rgba(14, 21, 38, .22);
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--seal);
+  transform: translateY(101%);
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+  z-index: -1;
+}
+
+.btn:hover {
+  border-color: var(--seal);
+  color: #fff;
+}
+
+.btn:hover::after {
+  transform: translateY(0);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+}
+
+/* 滚动字幕带 */
+.marquee {
+  background: var(--accent);
+  color: #fff;
+  overflow: hidden;
+  margin: -3rem 0 3rem;
+  padding: .65rem 0;
+  transform: rotate(-.7deg) scale(1.02);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-track span {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 900;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  padding-right: 2.6rem;
+}
+
+.marquee-track span i {
+  font-style: normal;
+  color: #ffb3a3;
+  margin-right: 2.6rem;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 章节头：描边幽灵英文 + 宋体大题 */
+.section-head {
+  position: relative;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: .9rem;
+}
+
+.section-ghost {
+  position: absolute;
+  right: 0;
+  bottom: -.35rem;
+  font-family: var(--font-mono);
+  font-size: 3.4rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  line-height: 1;
+  color: #e6ebf5;
+  -webkit-text-stroke: 1.5px #cfdaef;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.section-title {
+  font-size: 2.15rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-title::before {
+  content: "";
+  display: inline-block;
+  width: .5em;
+  height: .5em;
+  background: var(--seal);
+  margin-right: .45em;
+}
+
+/* 文章网格 v2：12 列破格排版 + 幽灵序号 + 悬停整卡反色 */
+.post-list {
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-flow: dense;
+  counter-reset: post;
+}
+
+.post-list li {
+  grid-column: span 6;
+  counter-increment: post;
+  overflow: hidden;
+}
+
+.post-list li.featured {
+  grid-column: 1 / -1;
+}
+
+.post-list li:nth-child(4),
+.post-list li:nth-child(5),
+.post-list li:nth-child(6) {
+  grid-column: span 4;
+}
+
+.post-list li:nth-child(7) {
+  grid-column: span 8;
+}
+
+.post-list li:nth-child(8) {
+  grid-column: span 4;
+}
+
+.post-list li:nth-child(9) {
+  grid-column: span 4;
+}
+
+.post-list li:nth-child(10) {
+  grid-column: span 8;
+}
+
+.post-list li::after {
+  content: counter(post, decimal-leading-zero);
+  position: absolute;
+  right: .6rem;
+  bottom: -.9rem;
+  font-family: var(--font-display);
+  font-size: 5.2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #eef1f8;
+  -webkit-text-stroke: 1.5px #dde4f2;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+  transition: -webkit-text-stroke-color .25s;
+}
+
+.post-list li > article {
+  position: relative;
+  z-index: 1;
+}
+
+.post-list li:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(14, 21, 38, .2);
+}
+
+.post-list li:hover::after {
+  -webkit-text-stroke-color: rgba(147, 167, 232, .45);
+}
+
+.post-list li:hover h3 a {
+  color: #fff;
+}
+
+.post-list li:hover .post-desc {
+  color: #aeb8cf;
+}
+
+.post-list li:hover .post-meta {
+  color: #7e8cab;
+}
+
+.post-list li:hover .card-tags a {
+  background: transparent;
+  border-color: #33405e;
+  color: #aeb8cf;
+}
+
+.post-list li:hover .card-tags a:hover {
+  border-color: #93a7e8;
+  color: #fff;
+}
+
+.post-list h3 a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 3px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size .4s cubic-bezier(.16, 1, .3, 1), color .2s;
+  padding-bottom: 2px;
+}
+
+.post-list li:hover h3 a {
+  background-size: 100% 3px;
+}
+
+.post-list li.featured h3 {
+  font-size: 2.5rem;
+}
+
+/* 主题芯片放大 */
+.topic-chip {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 900;
+  padding: .42rem 1.05rem;
+}
+
+.topic-chip:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.topic-chip:hover b {
+  color: #ffb3a3;
+}
+
+/* 关于：钴蓝通栏色带 */
+.about {
+  background: var(--accent);
+  border: 0;
+  border-radius: 0;
+  color: #dbe4f5;
+  margin-left: #{'calc(50% - 50vw)'};
+  margin-right: #{'calc(50% - 50vw)'};
+  padding: 3rem #{'calc(50vw - 50% + 1.25rem)'};
+}
+
+.about h2 {
+  color: #fff;
+  font-size: 2rem;
+}
+
+.about p {
+  color: #c3d0f2;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.about p a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-links a {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+.about-links a:hover {
+  color: #ffb3a3;
+  text-decoration: none;
+}
+
+/* 文章页 v2：首字下沉 + 章节幽灵序号 + 大引文 */
+.post-header h1 {
+  font-size: clamp(2.3rem, 6vw, 3.9rem);
+  line-height: 1.32;
+}
+
+.post-body {
+  counter-reset: section;
+}
+
+.post-body > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.4em;
+  font-weight: 900;
+  line-height: 1;
+  float: left;
+  padding: .06em .14em 0 0;
+  color: var(--accent);
+}
+
+.post-body h2 {
+  counter-increment: section;
+  position: relative;
+  font-size: 1.75rem;
+}
+
+.post-body h2::after {
+  content: counter(section, decimal-leading-zero);
+  position: absolute;
+  right: 0;
+  top: -.55em;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #eef1f8;
+  -webkit-text-stroke: 1.5px #dde4f2;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+}
+
+.post-body blockquote {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.85;
+  border-left: 0;
+  border-top: 4px solid var(--seal);
+  border-radius: 0 0 8px 8px;
+  padding: 1.3rem 1.5rem;
+}
+
+.toc a.active {
+  color: var(--accent);
+}
+
+.toc li.active::before {
+  color: var(--seal);
+}
+
+.related-grid li:hover {
+  background: var(--ink);
+}
+
+.related-grid li:hover h3 a {
+  color: #fff;
+}
+
+.related-grid li:hover time {
+  color: #7e8cab;
+}
+
+/* 页脚巨字：描边 → 悬停填色 */
+.footer > a:first-child {
+  font-size: clamp(3rem, 10vw, 5.6rem);
+  color: #e6ebf5;
+  -webkit-text-stroke: 2px var(--ink);
+  -webkit-text-fill-color: transparent;
+  transition: -webkit-text-stroke-color .3s;
+}
+
+.footer > a:first-child:hover {
+  -webkit-text-stroke-color: var(--accent);
+  -webkit-text-fill-color: var(--accent);
+}
+
+/* 滚动显现（支持的浏览器才生效，其余直接显示） */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-rise .8s cubic-bezier(.16, 1, .3, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+
+  @keyframes reveal-rise {
+    from {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* 响应式收尾 */
+@media (max-width: 1100px) {
+  .hero-vertical {
+    display: none;
+  }
+
+  .hero-ghost {
+    font-size: 14rem;
+    right: -2rem;
+    top: -3rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .post-list li,
+  .post-list li:nth-child(4),
+  .post-list li:nth-child(5),
+  .post-list li:nth-child(6),
+  .post-list li:nth-child(7),
+  .post-list li:nth-child(8),
+  .post-list li:nth-child(9),
+  .post-list li:nth-child(10) {
+    grid-column: 1 / -1;
+  }
+
+  .post-list li.featured h3 {
+    font-size: 1.75rem;
+  }
+
+  .section-ghost {
+    font-size: 2.2rem;
+  }
+
+  .topbar .topbar-mid {
+    display: none;
+  }
+
+  .post-body h2::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-ghost {
+    font-size: 10rem;
+  }
+
+  .marquee {
+    transform: rotate(-.7deg) scale(1.05);
+  }
+
+  .section-title {
+    font-size: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .hero h1 .ch {
+    animation: none !important;
+  }
+}
