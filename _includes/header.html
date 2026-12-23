@@ -1,70 +1,17 @@
-<div class="topbar">
-  <div class="wrap">
-    <span id="topbar-date">ZHAODA.NET</span>
-    <span class="topbar-mid">代码 · 智能体 · 人 —— 每日一更</span>
-    <span><a href="/archive/">归档</a> · <a href="/feed.xml">RSS</a></span>
-  </div>
-</div>
-<script>
-(function() {
-  var el = document.getElementById('topbar-date');
-  if (!el) return;
-  var d = new Date();
-  var week = ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
-  el.textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + week;
-})();
-</script>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="/">{{ site.name }}<span>的个人网站</span></a>
+    <span class="header-date" id="header-date">赵达的个人网站</span>
     <nav class="site-nav" aria-label="主导航">
-      <ul>
-        <li><a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>首页</a></li>
-        <li><a href="/archive/" {% if page.url == '/archive/' %}aria-current="page"{% endif %}>归档</a></li>
-        <li><a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>关于</a></li>
-        <li class="nav-dropdown">
-          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">小游戏<span class="nav-caret" aria-hidden="true">▾</span></button>
-          <div class="nav-dropdown-menu" role="menu">
-            <div class="nav-dropdown-panel">
-              <a role="menuitem" href="/games/duanqiao-yeyou/" target="_blank" rel="noopener">
-                <span class="nav-dropdown-title">断桥夜游 · 双鲤争月</span>
-                <span class="nav-dropdown-desc">双人 3D 锦鲤追月</span>
-              </a>
-            </div>
-          </div>
-        </li>
-        <li><a href="/tags/" {% if page.url == '/tags/' %}aria-current="page"{% endif %}>标签</a></li>
-        <li><a href="/feed.xml">RSS</a></li>
-      </ul>
+      <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>首页</a>
+      <a href="/archive/" {% if page.url == '/archive/' %}aria-current="page"{% endif %}>归档</a>
+      <span class="nav-dropdown">
+        <a href="#" aria-haspopup="true">小游戏</a>
+        <span class="dropdown-menu">
+          <a href="/games/duanqiao-yeyou/" target="_blank" rel="noopener">断桥夜游 · 双鲤争月</a>
+        </span>
+      </span>
+      <a href="/tags/" {% if page.url == '/tags/' %}aria-current="page"{% endif %}>标签</a>
+      <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>关于</a>
     </nav>
   </div>
 </header>
-<script>
-(function() {
-  var dd = document.querySelector('.nav-dropdown');
-  if (!dd) return;
-  var btn = dd.querySelector('.nav-dropdown-toggle');
-  function setOpen(open) {
-    dd.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  btn.addEventListener('click', function(e) {
-    e.stopPropagation();
-    setOpen(!dd.classList.contains('open'));
-  });
-  dd.querySelectorAll('.nav-dropdown-menu a').forEach(function(link) {
-    link.addEventListener('click', function() {
-      setOpen(false);
-    });
-  });
-  document.addEventListener('click', function(e) {
-    if (!dd.contains(e.target)) setOpen(false);
-  });
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      setOpen(false);
-      btn.blur();
-    }
-  });
-})();
-</script>
