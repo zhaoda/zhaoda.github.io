@@ -42,3 +42,4 @@ description: 按主题标签浏览赵达的个人博客文章：AI、Agent、编
 </section>
 {% endfor %}
 
+{% include ad.html %}
