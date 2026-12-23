@@ -179,10 +179,12 @@ button:focus-visible {
   display: inline-block;
   background: var(--seal);
   color: #f6f1e7;
-  font-size: clamp(1.15rem, 2.6vw, 1.9rem);
-  width: 1.8em;
-  height: 1.8em;
-  line-height: 1.8em;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.4vw, 1.75rem);
+  width: 1.9em;
+  height: 1.9em;
+  line-height: 1.9em;
   text-align: center;
   vertical-align: .55em;
   margin-left: .5em;
