@@ -111,6 +111,9 @@ button:focus-visible {
 
 .nav-dropdown {
   position: relative;
+  display: inline-block;
+  padding-bottom: .9rem;
+  margin-bottom: -.9rem;
 }
 
 .nav-dropdown > a {
@@ -120,7 +123,7 @@ button:focus-visible {
 .dropdown-menu {
   display: none;
   position: absolute;
-  top: calc(100% + .6rem);
+  top: 100%;
   right: 0;
   min-width: 11rem;
   background: var(--surface);
@@ -232,16 +235,15 @@ button:focus-visible {
 /* ---------- 今日头条 ---------- */
 
 .featured {
-  max-width: 51rem;
+  max-width: 56rem;
   margin: 0 auto;
   padding: 1.6rem 1.5rem .6rem;
-  text-align: center;
+  text-align: left;
 }
 
 .featured .tag {
-  font-size: .78rem;
+  font-size: .82rem;
   letter-spacing: .7em;
-  text-indent: .7em;
   color: var(--seal);
   margin-bottom: 1.6rem;
 }
@@ -249,19 +251,19 @@ button:focus-visible {
 .featured h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 4.2vw, 2.5rem);
+  font-size: clamp(1.85rem, 4.2vw, 2.65rem);
   font-weight: 900;
   line-height: 1.6;
   letter-spacing: .03em;
 }
 
 .featured p {
-  margin: 1.6rem auto 0;
-  max-width: 40rem;
-  font-size: 1rem;
-  line-height: 2.15;
-  letter-spacing: .1em;
-  color: var(--text-2);
+  margin: 1.6rem 0 0;
+  max-width: 48rem;
+  font-size: 1.08rem;
+  line-height: 2.1;
+  letter-spacing: .05em;
+  color: #4a4234;
 }
 
 .featured .meta {
@@ -274,7 +276,7 @@ button:focus-visible {
 /* ---------- 文章列表 ---------- */
 
 .section-head {
-  max-width: 47.5rem;
+  max-width: 56rem;
   margin: 3.5rem auto 0;
   padding: 0 1.5rem;
   text-align: center;
@@ -299,41 +301,40 @@ button:focus-visible {
 
 .post-list {
   list-style: none;
-  max-width: 47.5rem;
+  max-width: 56rem;
   margin: 1rem auto 0;
   padding: 0 1.5rem;
 }
 
 .post-list li {
-  padding: 2.6rem 0;
+  padding: 2.8rem 0;
   border-bottom: 1px solid var(--line);
-  text-align: center;
+  text-align: left;
 }
 
 .post-list .post-date {
-  font-size: .78rem;
-  letter-spacing: .5em;
-  text-indent: .5em;
+  font-size: .85rem;
+  letter-spacing: .45em;
   color: var(--seal);
-  margin-bottom: 1.05rem;
+  margin-bottom: 1.1rem;
 }
 
 .post-list h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.72rem;
+  font-size: 1.95rem;
   font-weight: 900;
-  line-height: 1.65;
-  letter-spacing: .03em;
+  line-height: 1.6;
+  letter-spacing: .02em;
 }
 
 .post-desc {
-  margin: .95rem auto 0;
-  max-width: 38rem;
-  font-size: .94rem;
-  line-height: 2;
-  letter-spacing: .06em;
-  color: #7a6f5c;
+  margin: 1.05rem 0 0;
+  max-width: 50rem;
+  font-size: 1.06rem;
+  line-height: 2.05;
+  letter-spacing: .04em;
+  color: #4a4234;
 }
 
 .card-tags {
@@ -355,7 +356,7 @@ button:focus-visible {
 /* ---------- 分页 ---------- */
 
 .pagination {
-  max-width: 47.5rem;
+  max-width: 56rem;
   margin: 3.2rem auto 0;
   padding: 0 1.5rem;
   display: flex;
@@ -844,7 +845,7 @@ button:focus-visible {
 }
 
 .related {
-  max-width: 47.5rem;
+  max-width: 56rem;
   margin: 4.5rem auto 0;
   padding: 0 1.5rem;
 }
@@ -858,14 +859,13 @@ button:focus-visible {
 .related-grid li {
   padding: 1.9rem 0;
   border-bottom: 1px solid var(--line-soft);
-  text-align: center;
+  text-align: left;
 }
 
 .related-grid time {
   display: block;
   font-size: .78rem;
   letter-spacing: .45em;
-  text-indent: .45em;
   color: var(--seal);
   margin-bottom: .8rem;
 }
@@ -873,7 +873,7 @@ button:focus-visible {
 .related-grid h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.45rem;
   font-weight: 900;
   line-height: 1.65;
 }
