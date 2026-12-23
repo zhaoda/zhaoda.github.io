@@ -1,7 +1,7 @@
-<div class="footer">
-  <a href="{{ site.url }}">赵达的个人网站</a>
+<footer class="footer">
+  <a class="footer-name" href="{{ site.url }}">赵达的个人网站</a>
   <p class="footer-slogan">代码 · 智能体 · 人</p>
-  <nav class="footer-nav" aria-label="页脚导航">
+  <nav aria-label="页脚导航">
     <a href="/">首页</a>
     <a href="/archive/">归档</a>
     <a href="/tags/">标签</a>
@@ -9,11 +9,40 @@
     <a href="/feed.xml" target="_blank">RSS</a>
     <a href="{{ site.github_url }}" target="_blank" rel="noopener">GitHub</a>
   </nav>
-  <p>&copy; 2009 - {{ site.time | date: '%Y' }} 赵达 · 每日一篇，写给智能体时代的程序员</p>
-  <p>
+  <p class="copyright">
+    © 2009 – {{ site.time | date: '%Y' }} 赵达 · 每日一篇，写给智能体时代的程序员<br>
     本站内容采用<a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可
   </p>
-</div>
+</footer>
+<script>
+(function() {
+  var digits = ['〇','一','二','三','四','五','六','七','八','九'];
+  function cnYear(y) {
+    return String(y).split('').map(function(c) { return digits[+c]; }).join('');
+  }
+  function cnNum(n) {
+    n = +n;
+    if (n < 10) return digits[n];
+    if (n === 10) return '十';
+    if (n < 20) return '十' + digits[n - 10];
+    var t = Math.floor(n / 10), o = n % 10;
+    return digits[t] + '十' + (o ? digits[o] : '');
+  }
+  function cnDate(y, m, d) {
+    return cnYear(y) + '年' + cnNum(m) + '月' + cnNum(d) + '日';
+  }
+  var el = document.getElementById('header-date');
+  if (el) {
+    var now = new Date();
+    var week = ['日','一','二','三','四','五','六'][now.getDay()];
+    el.textContent = cnDate(now.getFullYear(), now.getMonth() + 1, now.getDate()) + ' · 星期' + week;
+  }
+  document.querySelectorAll('.cn-date').forEach(function(node) {
+    var parts = (node.getAttribute('data-date') || '').split('-');
+    if (parts.length === 3) node.textContent = cnDate(parts[0], parts[1], parts[2]);
+  });
+})();
+</script>
 <script>
 var _hmt = _hmt || [];
 (function() {
