@@ -12,29 +12,25 @@ layout: default
 <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
   <header class="post-header">
-    <p class="post-kicker">DAILY LOG · {{ page.date | date: '%Y-%m-%d' }}</p>
+    <p class="post-eyebrow">每 日 一 篇</p>
     <h1 itemprop="headline">{{ page.title }}</h1>
+    <p class="post-meta-line">
+      <span class="cn-date" data-date="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</span>
+      {% assign chars = content | strip_html | strip_newlines | size %}
+      {% assign minutes = chars | divided_by: 400 | plus: 1 %}
+      · 约 {{ minutes }} 分钟 · <a href="/about/" itemprop="author">{{ site.name }}</a>
+    </p>
+    <div class="post-rule" aria-hidden="true"></div>
   </header>
   <div class="post-layout">
     <aside class="post-rail">
-      <p class="post-meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%Y年%m月%d日' }}</time><br>
-        {% assign chars = content | strip_html | strip_newlines | size %}
-        {% assign minutes = chars | divided_by: 400 | plus: 1 %}
-        约 {{ minutes }} 分钟 · <a href="/" itemprop="author">{{ site.name }}</a>
-      </p>
-      {% if page.tags and page.tags.size > 0 %}
-      <ul class="post-tags" aria-label="标签">
-        {% for tag in page.tags %}
-        <li><a href="/tags/#{{ tag | cgi_escape }}">{{ tag }}</a></li>
-        {% endfor %}
-      </ul>
-      {% endif %}
-      <nav class="toc" id="toc" aria-label="本文目录" hidden>
-        <p>本文目录</p>
-        <ol id="toc-list"></ol>
+      <div class="rail-sticky">
+      <nav id="toc" aria-label="本文目录" hidden>
+        <p class="rail-label">本 文 目 录</p>
+        <ol class="toc" id="toc-list"></ol>
       </nav>
-      <a class="back-home" href="/">← 返回首页</a>
+      <a class="rail-back" href="/">← 返回首页</a>
+      </div>
     </aside>
     <div class="post-body" itemprop="articleBody">
       {{ content }}
@@ -62,15 +58,13 @@ layout: default
   {% endfor %}
   {% if related_posts.size > 0 %}
   <section class="related" aria-labelledby="related-heading">
-    <div class="section-head">
-      <span class="section-ghost" aria-hidden="true">RELATED</span>
-      <h2 class="section-title" id="related-heading">相关阅读</h2>
-      <a href="/archive/">全部归档 →</a>
+    <div class="section-head" style="margin-top:0">
+      <h2 class="section-title" id="related-heading">相 关 阅 读</h2>
     </div>
     <ul class="related-grid">
       {% for post in related_posts %}
-      <li class="reveal">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}"><span class="cn-date" data-date="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y 年 %m 月 %d 日' }}</span></time>
         <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
       </li>
       {% endfor %}
@@ -80,12 +74,18 @@ layout: default
 
   <footer class="post-footer">
     <nav class="post-nav" aria-label="上下篇">
+      <div class="prev">
       {% if page.previous %}
-      <a class="post-nav-prev" href="{{ page.previous.url }}">← 上一篇<span>{{ page.previous.title }}</span></a>
+      <p class="label">← 上 一 篇</p>
+      <a href="{{ page.previous.url }}">{{ page.previous.title }}</a>
       {% endif %}
+      </div>
+      <div class="next">
       {% if page.next %}
-      <a class="post-nav-next" href="{{ page.next.url }}">下一篇 →<span>{{ page.next.title }}</span></a>
+      <p class="label">下 一 篇 →</p>
+      <a href="{{ page.next.url }}">{{ page.next.title }}</a>
       {% endif %}
+      </div>
     </nav>
     {% include ad.html %}
     {% include disqus.html %}
