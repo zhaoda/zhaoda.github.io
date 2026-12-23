@@ -2,8 +2,9 @@
 title:            赵达的个人网站 - Zhao Da's Personal Website
 name:             赵达
 logo:             /assets/image/avatar.jpg
+image:            /assets/image/avatar.jpg
 email:            zd6437@gmail.com
-description:      一名程序员
+description:      赵达的个人博客：每日一篇 AI、AI Agent 与编程工具的实战分析，追踪海外最新动态，记录智能体时代一线程序员的判断与折腾。
 baseurl:          ""
 url:              https://zhaoda.net
 github_username:  zhaoda
@@ -21,6 +22,10 @@ safe:         false
 encoding:     "utf-8"
 permalink:    pretty
 
+# 首页分页：每页 12 篇，旧文章收进 /page2/… 与 /archive/
+paginate: 12
+paginate_path: "/page:num/"
+
 sass:
     style: :compressed
 
@@ -32,6 +37,7 @@ plugins:
     - jemoji
     - jekyll-mentions
     - jekyll-avatar
+    - jekyll-paginate
 
 exclude: ["README.md"]
 
@@ -47,6 +53,7 @@ defaults:
       type: "posts"
     values:
       layout: "post"
+      image: "/assets/image/avatar.jpg"
 
   -
     scope:
@@ -63,7 +70,3 @@ kramdown:
   input: GFM
 
 excerpt_separator: "<!--more-->"
-
-
-
-
