@@ -1,3 +1,19 @@
+<div class="topbar">
+  <div class="wrap">
+    <span id="topbar-date">ZHAODA.NET</span>
+    <span class="topbar-mid">代码 · 智能体 · 人 —— 每日一更</span>
+    <span><a href="/archive/">归档</a> · <a href="/feed.xml">RSS</a></span>
+  </div>
+</div>
+<script>
+(function() {
+  var el = document.getElementById('topbar-date');
+  if (!el) return;
+  var d = new Date();
+  var week = ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+  el.textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + week;
+})();
+</script>
 <header class="site-header">
   <div class="wrap">
     <a class="site-name" href="/">{{ site.name }}<span>的个人网站</span></a>
