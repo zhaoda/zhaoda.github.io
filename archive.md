@@ -6,6 +6,7 @@ description: 赵达的个人博客全部文章归档，按年份整理：AI、AI
 ---
 
 <div class="section-head">
+  <span class="section-ghost" aria-hidden="true">ARCHIVE</span>
   <h1 class="section-title">文章归档</h1>
   <a href="/tags/">按标签浏览 →</a>
 </div>
