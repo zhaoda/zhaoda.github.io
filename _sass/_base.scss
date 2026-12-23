@@ -937,16 +937,16 @@ button:focus-visible {
 
 .archive-list li {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 1.6rem;
+  grid-template-columns: 11rem 1fr;
+  gap: 2rem;
   align-items: baseline;
   padding: 1.15rem 0;
   border-bottom: 1px solid var(--line-soft);
 }
 
 .archive-list time {
-  font-size: .85rem;
-  letter-spacing: .2em;
+  font-size: .84rem;
+  letter-spacing: .1em;
   color: var(--text-3);
   white-space: nowrap;
 }
