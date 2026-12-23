@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="color-scheme" content="light" />
-<meta name="theme-color" content="#f2efe8" />
+<meta name="theme-color" content="#f7f8fa" />
 <meta name="p:domain_verify" content="c9169f42fcb3389e29678152cfad50e0"/>
 <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -11,3 +11,16 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="shortcut icon" href="/favicon.ico"/>
+{% if page.path contains '_posts' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首页", "item": "{{ site.url }}/" },
+    { "@type": "ListItem", "position": 2, "name": "归档", "item": "{{ site.url }}/archive/" },
+    { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "{{ site.url }}{{ page.url }}" }
+  ]
+}
+</script>
+{% endif %}
