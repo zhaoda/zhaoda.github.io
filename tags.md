@@ -6,6 +6,7 @@ description: 按主题标签浏览赵达的个人博客文章：AI、Agent、编
 ---
 
 <div class="section-head">
+  <span class="section-ghost" aria-hidden="true">TAGS</span>
   <h1 class="section-title">标签</h1>
   <a href="/archive/">按年份归档 →</a>
 </div>
