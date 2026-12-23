@@ -4,7 +4,7 @@ name:             赵达
 logo:             /assets/image/avatar.jpg
 image:            /assets/image/avatar.jpg
 email:            zd6437@gmail.com
-description:      赵达的个人博客：每日一篇 AI、AI Agent 与编程工具的实战分析，追踪海外最新动态，记录智能体时代一线程序员的判断与折腾。
+description:      赵达的个人博客：AI、AI Agent 与编程工具的实战分析，追踪海外最新动态，记录智能体时代一线程序员的判断与折腾。
 baseurl:          ""
 url:              https://zhaoda.net
 github_username:  zhaoda
