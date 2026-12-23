@@ -5,9 +5,11 @@ image: /assets/image/avatar.jpg
 
 {% if paginator.page == 1 %}
 <section class="hero">
+  <span class="hero-ghost" aria-hidden="true">赵</span>
+  <span class="hero-vertical" aria-hidden="true">智能体时代 · 每日一更</span>
   <div class="hero-main">
     <p class="hero-eyebrow">AI · AGENT · DEV TOOLS — DAILY</p>
-    <h1>代码、智能体与人<span class="seal" aria-hidden="true"></span></h1>
+    <h1><span class="ch" style="animation-delay:0.00s">代</span><span class="ch" style="animation-delay:0.07s">码</span><span class="ch" style="animation-delay:0.14s">、</span><span class="ch" style="animation-delay:0.21s">智</span><span class="ch" style="animation-delay:0.28s">能</span><span class="ch" style="animation-delay:0.35s">体</span><span class="ch" style="animation-delay:0.42s">与</span><span class="ch" style="animation-delay:0.49s">人</span><span class="seal" aria-hidden="true"></span></h1>
     <p>一名程序员的个人博客，记录 AI、AI Agent 与编程工具的实战思考。海外最新动态，每日一篇，翻译重写、观点自备。</p>
     <div class="hero-stats">
       <div><b>{{ site.posts.size }}</b><span>已发布文章</span></div>
@@ -31,6 +33,16 @@ image: /assets/image/avatar.jpg
   </div>
 </section>
 
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {% for post in site.posts limit: 5 %}<span><i>◆</i>{{ post.title | truncate: 24 }}</span>{% endfor %}
+    <span><i>◆</i>代码、智能体与人</span>
+    {% for post in site.posts limit: 5 %}<span><i>◆</i>{{ post.title | truncate: 24 }}</span>{% endfor %}
+    <span><i>◆</i>代码、智能体与人</span>
+  </div>
+</div>
+
 {% assign tag_sizes = "" | split: "" %}
 {% for tag in site.tags %}
   {% assign entry = tag[1].size | plus: 1000 | append: "|" | append: tag[0] %}
@@ -49,12 +61,13 @@ image: /assets/image/avatar.jpg
 
 <section aria-labelledby="latest-heading">
   <div class="section-head">
+    <span class="section-ghost" aria-hidden="true">LATEST</span>
     <h2 class="section-title" id="latest-heading">{% if paginator.page == 1 %}最新文章{% else %}文章列表 · 第 {{ paginator.page }} 页{% endif %}</h2>
     <a href="/archive/">按年份归档 →</a>
   </div>
   <ol class="post-list">
     {% for post in paginator.posts %}
-      <li{% if paginator.page == 1 and forloop.first %} class="featured"{% endif %}>
+      <li class="reveal{% if paginator.page == 1 and forloop.first %} featured{% endif %}">
         <article>
           <p class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time></p>
           <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
