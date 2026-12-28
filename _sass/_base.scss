@@ -1,21 +1,22 @@
 @charset "utf-8";
 
 /* ============================================================
-   赵达的个人网站 · 宣纸文人刊物（2026-12-23 定稿 R1）
-   宣纸底、墨字、朱红印章。居中排版，大量留白，汉字日期。
+   赵达的个人网站 · 暖玉朱金（2026-12-28 由 R1 宣纸版换色）
+   暖玉底、墨字、朱红印章、金线。居中排版，大量留白，汉字日期。
    阅读是一出戏，要有回声，有留白。
    ============================================================ */
 
 :root {
-  --bg: #f6f1e7;
-  --surface: #fbf8f1;
-  --ink: #1a1712;
-  --text: #2b251c;
-  --text-2: #6b6050;
-  --text-3: #a2947a;
-  --line: #ddd2bd;
-  --line-soft: #e7ddc9;
-  --seal: #b03a2e;
+  --bg: #fbf5e9;
+  --surface: #fffaf0;
+  --ink: #211a12;
+  --text: #2e2517;
+  --text-2: #77694f;
+  --text-3: #a08c66;
+  --line: #e3d3ae;
+  --line-soft: #eee0c2;
+  --seal: #b3352b;
+  --gold: #b8860b;
   --font-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
   --font-body: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -43,7 +44,7 @@ body {
 
 ::selection {
   background: var(--seal);
-  color: #f6f1e7;
+  color: #fbf5e9;
 }
 
 a {
@@ -71,7 +72,7 @@ button:focus-visible {
 /* ---------- 页眉 ---------- */
 
 .site-header {
-  border-bottom: 3px double var(--ink);
+  border-bottom: 3px double var(--gold);
 }
 
 .site-header .wrap {
@@ -86,7 +87,7 @@ button:focus-visible {
 .header-date {
   font-size: .82rem;
   letter-spacing: .35em;
-  color: #8a7f6a;
+  color: #97835e;
   white-space: nowrap;
 }
 
@@ -99,7 +100,7 @@ button:focus-visible {
 }
 
 .site-nav a {
-  color: #4a4234;
+  color: #57492f;
   padding-bottom: 2px;
   border-bottom: 1px solid transparent;
 }
@@ -179,7 +180,7 @@ button:focus-visible {
 .hero .seal {
   display: inline-block;
   background: var(--seal);
-  color: #f6f1e7;
+  color: #fbf5e9;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: clamp(1.05rem, 2.4vw, 1.75rem);
@@ -191,6 +192,97 @@ button:focus-visible {
   margin-left: .5em;
   letter-spacing: 0;
   text-indent: 0;
+  transform: rotate(3deg);
+  cursor: pointer;
+  user-select: none;
+  transition: transform .18s;
+}
+
+.hero .seal:hover {
+  transform: rotate(-2deg) scale(1.08);
+}
+
+.hero .seal:active {
+  transform: rotate(0deg) scale(.92);
+}
+
+.stamp-pop {
+  position: fixed;
+  z-index: 200;
+  background: var(--seal);
+  color: #fbf5e9;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: .35em .45em;
+  pointer-events: none;
+  animation: stamp-fall 1.1s ease-out forwards;
+}
+
+@keyframes stamp-fall {
+  0% { opacity: 0; transform: scale(2.2) rotate(-14deg); }
+  25% { opacity: .92; transform: scale(1) rotate(-8deg); }
+  70% { opacity: .92; }
+  100% { opacity: 0; transform: scale(1) rotate(-8deg) translateY(10px); }
+}
+
+.stamp-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 3rem;
+  transform: translateX(-50%);
+  z-index: 200;
+  background: var(--ink);
+  color: var(--bg);
+  letter-spacing: .35em;
+  text-indent: .35em;
+  padding: .8rem 1.6rem;
+  font-size: .9rem;
+  animation: toast-in 2.6s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes toast-in {
+  0% { opacity: 0; transform: translate(-50%, 12px); }
+  15% { opacity: 1; transform: translate(-50%, 0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 节气竖排小字 */
+.hero {
+  position: relative;
+}
+
+.solar-term {
+  position: absolute;
+  left: 2.5rem;
+  top: 5.5rem;
+  writing-mode: vertical-rl;
+  letter-spacing: .55em;
+  font-size: .85rem;
+  color: var(--seal);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 1.1rem .55rem;
+}
+
+@media (max-width: 900px) {
+  .solar-term { display: none; }
+}
+
+/* 抽签摇动 */
+@keyframes lot-shake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-4deg) translateY(-2px); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-3deg) translateY(-1px); }
+  80% { transform: rotate(2deg); }
+}
+
+.lot-shaking {
+  display: inline-block;
+  animation: lot-shake .55s ease;
+  color: var(--seal) !important;
 }
 
 .hero-sub {
@@ -202,9 +294,9 @@ button:focus-visible {
 }
 
 .hero-rule {
-  width: 4rem;
-  height: 1px;
-  background: var(--ink);
+  width: 7rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--seal), var(--gold), transparent);
   margin: 3.4rem auto 0;
 }
 
@@ -218,7 +310,7 @@ button:focus-visible {
 }
 
 .hero-actions a {
-  color: #4a4234;
+  color: #57492f;
   border-bottom: 1px solid var(--line);
   padding-bottom: 3px;
 }
@@ -266,7 +358,7 @@ button:focus-visible {
   font-size: 1.08rem;
   line-height: 2.1;
   letter-spacing: .05em;
-  color: #4a4234;
+  color: #57492f;
 }
 
 .featured .meta {
@@ -337,7 +429,7 @@ button:focus-visible {
   font-size: 1.06rem;
   line-height: 2.05;
   letter-spacing: .04em;
-  color: #4a4234;
+  color: #57492f;
 }
 
 .card-tags {
@@ -374,7 +466,7 @@ button:focus-visible {
 .pagination a,
 .pagination .current {
   padding: .3rem .55rem;
-  color: #4a4234;
+  color: #57492f;
 }
 
 .pagination .current {
@@ -464,7 +556,7 @@ button:focus-visible {
 }
 
 .about-links a {
-  color: #4a4234;
+  color: #57492f;
   border-bottom: 1px solid var(--line);
   padding-bottom: 3px;
 }
@@ -510,7 +602,7 @@ button:focus-visible {
 }
 
 .footer nav a {
-  color: #4a4234;
+  color: #57492f;
 }
 
 .footer nav a:hover {
@@ -531,10 +623,23 @@ button:focus-visible {
   position: fixed;
   top: 0;
   left: 0;
-  height: 2px;
+  height: 3px;
   width: 0;
-  background: var(--seal);
+  background: linear-gradient(90deg, var(--ink), var(--gold) 70%, var(--seal));
   z-index: 100;
+}
+
+.reading-progress::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--seal);
+  box-shadow: 0 0 6px rgba(179, 53, 43, .55);
 }
 
 .post-header {
@@ -646,7 +751,7 @@ button:focus-visible {
 .rail-back {
   display: inline-block;
   letter-spacing: .35em;
-  color: #4a4234;
+  color: #57492f;
   border-bottom: 1px solid var(--line);
   padding-bottom: 3px;
 }
@@ -741,7 +846,7 @@ button:focus-visible {
   font-family: var(--font-display);
   font-size: 1.08em;
   line-height: 2;
-  color: #4a4234;
+  color: #57492f;
 }
 
 .post-body blockquote p:last-child {
@@ -1107,7 +1212,7 @@ button:focus-visible {
   left: -9999px;
   top: 0;
   background: var(--ink);
-  color: #f6f1e7;
+  color: #fbf5e9;
   padding: .6rem 1.2rem;
   z-index: 200;
 }
