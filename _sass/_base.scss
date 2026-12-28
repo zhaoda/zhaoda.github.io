@@ -228,24 +228,72 @@ button:focus-visible {
 .stamp-toast {
   position: fixed;
   left: 50%;
-  bottom: 3rem;
-  transform: translateX(-50%);
+  top: 42%;
   z-index: 200;
-  background: var(--ink);
-  color: var(--bg);
-  letter-spacing: .35em;
-  text-indent: .35em;
-  padding: .8rem 1.6rem;
-  font-size: .9rem;
-  animation: toast-in 2.6s ease forwards;
+  background: var(--seal);
+  color: #fbf5e9;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+  letter-spacing: .3em;
+  text-indent: .3em;
+  padding: 1.1rem 2.2rem;
+  border: 3px solid var(--gold);
+  box-shadow: 0 24px 70px rgba(179, 53, 43, .45);
   pointer-events: none;
+  animation: stamp-burst 2.6s cubic-bezier(.16, 1.4, .3, 1) forwards;
 }
 
-@keyframes toast-in {
-  0% { opacity: 0; transform: translate(-50%, 12px); }
-  15% { opacity: 1; transform: translate(-50%, 0); }
-  80% { opacity: 1; }
-  100% { opacity: 0; }
+.stamp-toast::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 2px solid var(--gold);
+  opacity: 0;
+  animation: stamp-ring 2.6s ease-out forwards;
+}
+
+.stamp-toast::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  animation: stamp-sparks 2.6s ease-out forwards;
+}
+
+@keyframes stamp-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(3.2) rotate(-16deg); }
+  14% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
+  22% { transform: translate(-50%, -50%) scale(1.06) rotate(-4deg); }
+  30% { transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
+  78% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
+  100% { opacity: 0; transform: translate(-50%, -58%) scale(1.12) rotate(-2deg); }
+}
+
+@keyframes stamp-ring {
+  0%, 12% { opacity: 0; transform: scale(.7); }
+  22% { opacity: .9; }
+  60%, 100% { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes stamp-sparks {
+  0%, 12% { opacity: 0; box-shadow: 0 0 0 var(--gold); }
+  18% { opacity: 1; }
+  55%, 100% {
+    opacity: 0;
+    box-shadow:
+      -190px -90px 0 var(--gold), 180px -110px 0 var(--seal),
+      -230px 40px 0 var(--seal), 240px 30px 0 var(--gold),
+      -120px 120px 0 var(--gold), 130px 115px 0 var(--seal),
+      0 -150px 0 var(--seal), -60px -130px 0 var(--gold),
+      70px -140px 0 var(--gold), 0 150px 0 var(--gold);
+  }
 }
 
 /* 节气竖排小字 */
@@ -255,7 +303,7 @@ button:focus-visible {
 
 .solar-term {
   position: absolute;
-  left: 2.5rem;
+  right: 2.5rem;
   top: 1.2rem;
   writing-mode: vertical-rl;
   letter-spacing: .55em;
@@ -627,19 +675,6 @@ button:focus-visible {
   width: 0;
   background: linear-gradient(90deg, var(--ink), var(--gold) 70%, var(--seal));
   z-index: 100;
-}
-
-.reading-progress::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
-  border-radius: 50%;
-  background: var(--seal);
-  box-shadow: 0 0 6px rgba(179, 53, 43, .55);
 }
 
 .post-header {
