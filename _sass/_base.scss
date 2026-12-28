@@ -202,14 +202,7 @@ button:focus-visible {
 .hero .seal {
   display: inline-block;
   position: relative;
-  background:
-    radial-gradient(circle at 18% 24%, rgba(247, 236, 212, .5) 0 3px, transparent 5px),
-    radial-gradient(circle at 84% 30%, rgba(247, 236, 212, .42) 0 2.5px, transparent 4px),
-    radial-gradient(circle at 70% 82%, rgba(247, 236, 212, .48) 0 3.5px, transparent 5.5px),
-    radial-gradient(circle at 28% 78%, rgba(247, 236, 212, .38) 0 2px, transparent 3.5px),
-    radial-gradient(circle at 50% 50%, rgba(120, 18, 10, .35) 0 6px, transparent 10px),
-    radial-gradient(circle at 88% 88%, rgba(120, 18, 10, .4) 0 4px, transparent 6px),
-    linear-gradient(150deg, #c8402f, #b3352b 48%, #96281d);
+  background: linear-gradient(150deg, #c8402f, #b3352b 50%, #9c2b21);
   color: #f7ecd4;
   font-family: var(--font-display);
   font-weight: 900;
@@ -220,11 +213,10 @@ button:focus-visible {
   text-align: center;
   vertical-align: .5em;
   margin-left: .55em;
-  letter-spacing: .06em;
-  text-indent: .06em;
-  clip-path: polygon(3% 6%, 22% 1%, 48% 4%, 74% 0%, 95% 5%, 99% 26%, 96% 52%, 100% 78%, 94% 96%, 70% 99%, 44% 95%, 18% 100%, 4% 94%, 0% 70%, 3% 44%, 0% 20%);
-  box-shadow: inset 0 0 16px rgba(80, 10, 5, .5);
-  text-shadow: 0 0 2px rgba(247, 236, 212, .75), 1px 1px 0 rgba(120, 18, 10, .35);
+  letter-spacing: .02em;
+  text-indent: .02em;
+  clip-path: polygon(2% 4%, 26% 1%, 55% 3%, 82% 0%, 97% 4%, 99% 30%, 96% 58%, 100% 84%, 93% 97%, 64% 99%, 36% 96%, 10% 100%, 3% 92%, 0% 64%, 2% 36%, 0% 14%);
+  text-shadow: 0 0 2px rgba(247, 236, 212, .8);
   transform: rotate(3deg);
   cursor: pointer;
   user-select: none;
@@ -234,9 +226,8 @@ button:focus-visible {
 .hero .seal::after {
   content: "";
   position: absolute;
-  inset: 5px;
-  border: 2px solid rgba(247, 236, 212, .8);
-  clip-path: polygon(4% 8%, 30% 2%, 62% 5%, 92% 3%, 97% 34%, 93% 66%, 98% 92%, 66% 97%, 34% 93%, 6% 98%, 2% 62%, 5% 30%);
+  inset: .16em;
+  border: .07em solid rgba(247, 236, 212, .92);
   pointer-events: none;
 }
 
