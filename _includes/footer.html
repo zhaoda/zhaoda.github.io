@@ -10,7 +10,7 @@
     <a href="{{ site.github_url }}" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <p class="copyright">
-    © 2009 – {{ site.time | date: '%Y' }} 赵达 · 每日一篇，写给智能体时代的程序员<br>
+    © 2009 – {{ site.time | date: '%Y' }} 赵达 · 写给智能体时代的程序员<br>
     本站内容采用<a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可
   </p>
 </footer>
@@ -36,6 +36,16 @@
     var now = new Date();
     var week = ['日','一','二','三','四','五','六'][now.getDay()];
     el.textContent = cnDate(now.getFullYear(), now.getMonth() + 1, now.getDate()) + ' · 星期' + week;
+  }
+
+  var terms = [[1,5,'小寒 · 雁北乡'],[1,20,'大寒 · 水泽腹坚'],[2,4,'立春 · 东风解冻'],[2,19,'雨水 · 獭祭鱼'],[3,5,'惊蛰 · 桃始华'],[3,20,'春分 · 玄鸟至'],[4,4,'清明 · 桐始华'],[4,20,'谷雨 · 萍始生'],[5,5,'立夏 · 螻蝈鸣'],[5,21,'小满 · 苦菜秀'],[6,5,'芒种 · 螳螂生'],[6,21,'夏至 · 鹿角解'],[7,7,'小暑 · 温风至'],[7,22,'大暑 · 腐草为萤'],[8,7,'立秋 · 凉风至'],[8,23,'处暑 · 鹰乃祭鸟'],[9,7,'白露 · 鸿雁来'],[9,23,'秋分 · 雷始收声'],[10,8,'寒露 · 鸿雁来宾'],[10,23,'霜降 · 豺乃祭兽'],[11,7,'立冬 · 水始冰'],[11,22,'小雪 · 虹藏不见'],[12,7,'大雪 · 鹖鴠不鸣'],[12,21,'冬至 · 蚯蚓结']];
+  var solarEl = document.getElementById('header-solar');
+  if (solarEl) {
+    var n2 = new Date(), cur = terms[terms.length - 1][2];
+    for (var k = 0; k < terms.length; k++) {
+      if (n2 >= new Date(n2.getFullYear(), terms[k][0] - 1, terms[k][1])) cur = terms[k][2];
+    }
+    solarEl.textContent = ' · ' + cur;
   }
   document.querySelectorAll('.cn-date').forEach(function(node) {
     var parts = (node.getAttribute('data-date') || '').split('-');
