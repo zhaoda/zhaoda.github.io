@@ -5,7 +5,6 @@ image: /assets/image/avatar.jpg
 
 {% if paginator.page == 1 %}
 <section class="hero">
-  <div class="solar-term" id="solar-term" aria-hidden="true"></div>
   <h1>代码、智能体与人<span class="seal" id="hero-seal" title="点我盖个戳">AI</span></h1>
   <p class="hero-sub">一名程序员的个人博客<br>记录 AI 与编程工具的实战思考</p>
   <div class="hero-rule" aria-hidden="true"></div>
@@ -120,15 +119,6 @@ image: /assets/image/avatar.jpg
 
 <script>
 (function() {
-  // 节气小字（近似日期，够用）
-  var terms = [[1,5,'小寒 · 雁北乡'],[1,20,'大寒 · 水泽腹坚'],[2,4,'立春 · 东风解冻'],[2,19,'雨水 · 獭祭鱼'],[3,5,'惊蛰 · 桃始华'],[3,20,'春分 · 玄鸟至'],[4,4,'清明 · 桐始华'],[4,20,'谷雨 · 萍始生'],[5,5,'立夏 · 螻蝈鸣'],[5,21,'小满 · 苦菜秀'],[6,5,'芒种 · 螳螂生'],[6,21,'夏至 · 鹿角解'],[7,7,'小暑 · 温风至'],[7,22,'大暑 · 腐草为萤'],[8,7,'立秋 · 凉风至'],[8,23,'处暑 · 鹰乃祭鸟'],[9,7,'白露 · 鸿雁来'],[9,23,'秋分 · 雷始收声'],[10,8,'寒露 · 鸿雁来宾'],[10,23,'霜降 · 豺乃祭兽'],[11,7,'立冬 · 水始冰'],[11,22,'小雪 · 虹藏不见'],[12,7,'大雪 · 鹖鴠不鸣'],[12,21,'冬至 · 蚯蚓结']];
-  var now = new Date(), cur = terms[terms.length - 1][2];
-  for (var k = 0; k < terms.length; k++) {
-    var d = new Date(now.getFullYear(), terms[k][0] - 1, terms[k][1]);
-    if (now >= d) cur = terms[k][2];
-  }
-  var el = document.getElementById('solar-term');
-  if (el) el.textContent = cur;
   // 印章彩蛋：点一下盖个戳，连点三下有惊喜
   var seal = document.getElementById('hero-seal'), clicks = 0, timer = null;
   if (!seal) return;
