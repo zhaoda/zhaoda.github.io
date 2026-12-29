@@ -2,7 +2,7 @@
 title:            赵达的个人网站 - Zhao Da's Personal Website
 name:             赵达
 logo:             /assets/image/avatar.jpg
-image:            /assets/image/avatar.jpg
+image:            /assets/image/A%20%E6%B4%92%E9%87%91%E5%AE%A3%E7%BA%B8%E5%88%86%E4%BA%AB%E5%8D%A1.png
 email:            zd6437@gmail.com
 description:      赵达的个人博客：AI、AI Agent 与编程工具的实战分析，追踪海外最新动态，记录智能体时代一线程序员的判断与折腾。
 baseurl:          ""
@@ -14,7 +14,7 @@ author:           赵达
 timezone:         Asia/Shanghai
 google_site_verification: k9Sobn7a9wwRvlG0YV0L8f2wiguGMDSUNaqlgQd46Ro
 twitter:
-  card: summary
+  card: summary_large_image
 social:
   name: 赵达
   links:
@@ -56,7 +56,7 @@ defaults:
       type: "posts"
     values:
       layout: "post"
-      image: "/assets/image/avatar.jpg"
+      image: "/assets/image/A%20%E6%B4%92%E9%87%91%E5%AE%A3%E7%BA%B8%E5%88%86%E4%BA%AB%E5%8D%A1.png"
 
   -
     scope:
