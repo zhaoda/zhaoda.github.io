@@ -3,6 +3,21 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#fbf5e9" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+{% if page.tags %}<meta name="keywords" content="{{ page.tags | join: ', ' }}, AI, Agent, 编程工具" />{% else %}<meta name="keywords" content="AI, Agent, 编程工具, 大模型, 赵达" />{% endif %}
+<meta property="og:image:width" content="300" />
+<meta property="og:image:height" content="300" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="赵达的个人网站" />
+<meta name="twitter:description" content="{{ page.description | default: site.description | strip_html | truncate: 160 }}" />
+<meta itemprop="name" content="{{ page.title | default: site.title }}" />
+<meta itemprop="description" content="{{ page.description | default: site.description | strip_html | truncate: 160 }}" />
+<meta itemprop="image" content="{{ site.url }}/assets/image/avatar.jpg" />
+{% if page.path contains '_posts' %}
+<meta property="article:author" content="赵达" />
+<meta property="article:section" content="AI" />
+{% for tag in page.tags %}<meta property="article:tag" content="{{ tag }}" />
+{% endfor %}{% endif %}
 <meta name="p:domain_verify" content="c9169f42fcb3389e29678152cfad50e0"/>
 <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
