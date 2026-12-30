@@ -191,10 +191,11 @@ button:focus-visible {
 .hero h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.9rem, 8.5vw, 6.75rem);
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  white-space: nowrap;
   font-weight: 900;
-  letter-spacing: .13em;
-  text-indent: .13em;
+  letter-spacing: .08em;
+  text-indent: .08em;
   line-height: 1.18;
   color: var(--ink);
 }
