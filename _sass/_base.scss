@@ -191,7 +191,7 @@ button:focus-visible {
 .hero h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  font-size: clamp(1.45rem, 7.1vw, 5.5rem);
   white-space: nowrap;
   font-weight: 900;
   letter-spacing: .08em;
@@ -207,13 +207,13 @@ button:focus-visible {
   color: #f7ecd4;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(1.25rem, 2.9vw, 2.15rem);
+  font-size: clamp(.92rem, 2.6vw, 2.15rem);
   width: 2.05em;
   height: 2.05em;
   line-height: 2.05em;
   text-align: center;
   vertical-align: .5em;
-  margin-left: .55em;
+  margin-left: .35em;
   letter-spacing: .02em;
   text-indent: .02em;
   clip-path: polygon(2% 4%, 26% 1%, 55% 3%, 82% 0%, 97% 4%, 99% 30%, 96% 58%, 100% 84%, 93% 97%, 64% 99%, 36% 96%, 10% 100%, 3% 92%, 0% 64%, 2% 36%, 0% 14%);
@@ -1207,8 +1207,25 @@ button:focus-visible {
   }
 
   .site-nav {
-    gap: 1.7rem;
-    font-size: .86rem;
+    gap: .65rem;
+    font-size: .84rem;
+    letter-spacing: .16em;
+  }
+
+  .header-date {
+    letter-spacing: .18em;
+  }
+
+  .dropdown-menu {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer nav {
+    gap: 1.2rem;
+    letter-spacing: .22em;
+    flex-wrap: wrap;
   }
 
   .hero {
@@ -1217,6 +1234,16 @@ button:focus-visible {
 
   .hero-sub {
     letter-spacing: .18em;
+  }
+
+  .hero-actions {
+    gap: 1.6rem;
+    letter-spacing: .22em;
+    white-space: nowrap;
+  }
+
+  .hero-stats {
+    letter-spacing: .22em;
   }
 
   .post-list h3 {
