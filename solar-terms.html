@@ -416,19 +416,19 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
     var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), transparent:true, opacity:opacity, depthWrite:false}));
     sp.scale.set(scale,scale,1); return sp;
   }
-  var neb1=glowSprite('rgba(90,70,180,0.55)',90,0.5); neb1.position.set(-55,22,-80); scene.add(neb1);
-  var neb2=glowSprite('rgba(30,110,150,0.5)',80,0.45); neb2.position.set(60,-18,-85); scene.add(neb2);
-  var neb3=glowSprite('rgba(180,70,90,0.4)',60,0.4); neb3.position.set(20,38,-90); scene.add(neb3);
+  var neb1=glowSprite('rgba(70,90,160,0.4)',90,0.22); neb1.position.set(-55,22,-80); scene.add(neb1);
+  var neb2=glowSprite('rgba(40,90,140,0.4)',80,0.2); neb2.position.set(60,-18,-85); scene.add(neb2);
+  var neb3=glowSprite('rgba(120,90,140,0.35)',60,0.16); neb3.position.set(20,38,-90); scene.add(neb3);
 
   var R = 10;
   // season orbit arcs (tubes)
-  var arcs=[[0,90,0x3a7d44,'春'],[90,180,0xc2552b,'夏'],[180,270,0xb8860b,'秋'],[270,360,0x4a6f96,'冬']];
+  var arcs=[[0,90,0x5f8f7a,'春'],[90,180,0xb08a5a,'夏'],[180,270,0x9a7f4f,'秋'],[270,360,0x5a7396,'冬']];
   arcs.forEach(function(ar){
     var pts=[];
     for(var d=ar[0]; d<=ar[1]; d+=4){ var a=d*Math.PI/180; pts.push(new THREE.Vector3(Math.cos(a)*R,0,Math.sin(a)*R)); }
     var tube=new THREE.Mesh(
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.09, 8, false),
-      new THREE.MeshBasicMaterial({color:ar[2], transparent:true, opacity:0.9}));
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.045, 8, false),
+      new THREE.MeshBasicMaterial({color:ar[2], transparent:true, opacity:0.75}));
     scene.add(tube);
   });
   function textSprite(text, size, color, weight){
@@ -456,11 +456,22 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
     }
   });
 
+  [12.4,13.6].forEach(function(rr,ri){
+    var pts=[]; for(var d=0;d<=360;d+=3){ var a=d*Math.PI/180; pts.push(new THREE.Vector3(Math.cos(a)*rr,0,Math.sin(a)*rr)); }
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({color:0x6f87ad, transparent:true, opacity:ri?0.16:0.3})));
+  });
+  for(var td=0; td<360; td+=15){ var ta=td*Math.PI/180, tl=td%90===0?1.1:0.55;
+    var tg=new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(Math.cos(ta)*12.4,0,Math.sin(ta)*12.4),
+      new THREE.Vector3(Math.cos(ta)*(12.4+tl),0,Math.sin(ta)*(12.4+tl))]);
+    scene.add(new THREE.Line(tg,new THREE.LineBasicMaterial({color:0x8fa8cc,transparent:true,opacity:0.5})));
+  }
   // sun
   var sun=new THREE.Mesh(new THREE.SphereGeometry(1.9,48,48),
-    new THREE.MeshBasicMaterial({color:0xffc94d}));
+    new THREE.MeshBasicMaterial({color:0xfff0cd}));
   scene.add(sun);
-  var corona=glowSprite('rgba(255,180,60,0.85)',13,0.95); scene.add(corona);
+  var corona=glowSprite('rgba(255,205,120,0.7)',11,0.8); scene.add(corona);
   var sunLabel=textSprite('太阳',2.6,'#ffe9a8','900'); sunLabel.position.set(0,-3.0,0); scene.add(sunLabel);
 
   // earth (procedural texture) + fixed-tilt axis
@@ -468,9 +479,9 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
     var c=document.createElement('canvas'); c.width=1024; c.height=512;
     var g=c.getContext('2d');
     var gr=g.createLinearGradient(0,0,0,512);
-    gr.addColorStop(0,'#7db8dd'); gr.addColorStop(0.5,'#2f7fb8'); gr.addColorStop(1,'#7db8dd');
+    gr.addColorStop(0,'#5d8fb5'); gr.addColorStop(0.5,'#1d4e73'); gr.addColorStop(1,'#5d8fb5');
     g.fillStyle=gr; g.fillRect(0,0,1024,512);
-    g.fillStyle='#4c9a5f';
+    g.fillStyle='#3f7a58';
     [[180,150,120,70],[300,300,80,110],[520,140,150,80],[580,290,90,70],[800,180,110,90],[880,340,70,50],[90,330,60,45]].forEach(function(b){
       for(var i=0;i<14;i++){ g.beginPath();
         g.ellipse(b[0]+(Math.random()-0.5)*b[2], b[1]+(Math.random()-0.5)*b[3],
@@ -500,6 +511,9 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
   var earthLabel=textSprite('地球',2.4,'#cfeaff','900');
   earthLabel.position.set(0,-2.1,0); earthGroup.add(earthLabel);
 
+  var earthHit=new THREE.Mesh(new THREE.SphereGeometry(2.3,12,12),
+    new THREE.MeshBasicMaterial({visible:false}));
+  earthGroup.add(earthHit);
   // sun rays line
   var rayGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
   var ray=new THREE.Line(rayGeo, new THREE.LineDashedMaterial({color:0xffcf7a, dashSize:0.7, gapSize:0.5, transparent:true, opacity:0.85}));
@@ -510,7 +524,7 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
   var panelTex=new THREE.CanvasTexture(panelCanvas);
   var panel=new THREE.Mesh(new THREE.PlaneGeometry(8.6,9.35),
     new THREE.MeshBasicMaterial({map:panelTex, transparent:true, side:THREE.DoubleSide}));
-  panel.position.set(15.6,1.2,-3); panel.rotation.y=-0.32; scene.add(panel);
+  scene.add(camera); camera.add(panel); panel.position.set(8.4,0.7,-22);
   function wrapText(g,text,x,y,maxW,lh){
     var line='', yy=y;
     for(var i=0;i<text.length;i++){ var test=line+text[i];
@@ -522,16 +536,19 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
   function drawPanel(){
     var t=nearestTerm(lon), g=panelCanvas.getContext('2d');
     g.clearRect(0,0,900,980);
-    g.fillStyle='rgba(10,16,34,0.82)';
-    g.strokeStyle='rgba(184,134,11,0.9)'; g.lineWidth=4;
-    g.beginPath(); g.roundRect(14,14,872,952,44); g.fill(); g.stroke();
+    g.fillStyle='rgba(8,13,26,0.72)';
+    g.strokeStyle='rgba(165,195,245,0.38)'; g.lineWidth=2;
+    g.beginPath(); g.roundRect(14,14,872,952,26); g.fill(); g.stroke();
+    g.strokeStyle='rgba(165,195,245,0.85)'; g.lineWidth=4;
+    [[14,70,14,14,70,14],[830,14,886,14,886,70],[886,910,886,966,830,966],[70,966,14,966,14,910]].forEach(function(c){
+      g.beginPath(); g.moveTo(c[0],c[1]); g.lineTo(c[2],c[3]); g.lineTo(c[4],c[5]); g.stroke(); });
     g.textAlign='center'; g.textBaseline='middle';
-    g.font='150px serif'; g.fillText(SCENE[t.season],450,150);
-    g.fillStyle='#fbf5e9'; g.font='900 170px "Songti SC","Noto Serif SC",serif';
+    g.strokeStyle='rgba(165,195,245,0.6)'; g.lineWidth=2; g.beginPath(); g.arc(450,138,62,0,7); g.stroke(); g.fillStyle='#dbe7ff'; g.font='64px "Songti SC",serif'; g.fillText(t.season,450,142);
+    g.fillStyle='#eef3ff'; g.font='300 170px "Songti SC","Noto Serif SC",serif';
     g.fillText(t.name,450,330);
-    g.fillStyle='#ffe9a8'; g.font='52px "Songti SC",serif';
+    g.fillStyle='#c8d6f2'; g.font='50px "Songti SC",serif';
     var y=wrapText(g,KID[t.name],450,478,760,72);
-    g.fillStyle='#b9c6de'; g.font='44px "Songti SC",serif';
+    g.fillStyle='#8fa3c7'; g.font='42px "Songti SC",serif';
     g.fillText(t.season+'季 · '+fmtDate(lon)+' · 黄经 '+Math.round(lon)+'°',450,y+16);
     g.fillText('三候：'+t.hou.join('、'),450,y+82);
     var dayLen=12+2.8*Math.sin(lon*Math.PI/180);
@@ -546,8 +563,8 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
       g.textAlign='left'; g.fillStyle='#fbf5e9'; g.fillText(txt,686,yy);
       g.textAlign='center';
     }
-    bar(y+172,'白天',(dayLen-8)/8,'#e8a33d','约'+dayLen.toFixed(1)+'时');
-    bar(y+248,'冷热',(temp+1)/2,'#c2552b',temp>0.6?'热':temp>0.15?'暖和':temp>-0.35?'凉快':'冷');
+    bar(y+172,'白天',(dayLen-8)/8,'#d9b36c','约'+dayLen.toFixed(1)+'时');
+    bar(y+248,'冷热',(temp+1)/2,'#7fb2d9',temp>0.6?'热':temp>0.15?'暖和':temp>-0.35?'凉快':'冷');
     g.fillStyle='#8fa3c7'; g.font='40px "Songti SC",serif';
     wrapText(g, (lon>0&&lon<180)?'北极红点朝向太阳：白天长、更暖和。':'北极红点背着太阳：白天短、更冷。',450,y+336,780,58);
     panelTex.needsUpdate=true;
@@ -558,33 +575,33 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
   function makeButton(label,color,x,y,action){
     var c=document.createElement('canvas'); c.width=512; c.height=160;
     var g=c.getContext('2d');
-    g.fillStyle=color; g.beginPath(); g.roundRect(8,8,496,144,72); g.fill();
-    g.strokeStyle='rgba(255,255,255,0.55)'; g.lineWidth=4; g.stroke();
-    g.fillStyle='#fff'; g.font='700 62px "Songti SC",serif';
+    g.fillStyle='rgba(10,18,36,0.58)'; g.beginPath(); g.roundRect(8,8,496,144,26); g.fill();
+    g.strokeStyle='rgba(170,200,255,0.55)'; g.lineWidth=3; g.stroke();
+    g.fillStyle='#dbe7ff'; g.font='400 58px "Songti SC",serif';
     g.textAlign='center'; g.textBaseline='middle'; g.fillText(label,256,84);
     var mesh=new THREE.Mesh(new THREE.PlaneGeometry(4.3,1.34),
       new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c), transparent:true, side:THREE.DoubleSide}));
-    mesh.position.set(x,y,4); mesh.rotation.x=-0.28;
+    mesh.position.set(x,y,-22);
     mesh.userData={action:action,label:label,baseY:y};
-    scene.add(mesh); buttons.push(mesh); return mesh;
+    camera.add(mesh); buttons.push(mesh); return mesh;
   }
-  var playBtn=makeButton('▶ 播放一整年','#b3352b',-11.5,-8.6,function(){
+  var playBtn=makeButton('▶ 播放一整年','#b3352b',-9,-7,function(){
     playing=!playing; relabel(playBtn, playing?'⏸ 停下来':'▶ 播放一整年'); });
   function relabel(btn,label){
     var c=btn.material.map.image, g=c.getContext('2d');
     g.clearRect(0,0,512,160);
-    g.fillStyle=btn===playBtn?'#b3352b':'#8a6d1f';
-    g.beginPath(); g.roundRect(8,8,496,144,72); g.fill();
-    g.strokeStyle='rgba(255,255,255,0.55)'; g.lineWidth=4; g.stroke();
-    g.fillStyle='#fff'; g.font='700 62px "Songti SC",serif';
+    g.fillStyle='rgba(10,18,36,0.58)';
+    g.beginPath(); g.roundRect(8,8,496,144,26); g.fill();
+    g.strokeStyle='rgba(170,200,255,0.55)'; g.lineWidth=3; g.stroke();
+    g.fillStyle='#dbe7ff'; g.font='400 58px "Songti SC",serif';
     g.textAlign='center'; g.textBaseline='middle'; g.fillText(label,256,84);
     btn.material.map.needsUpdate=true; btn.userData.label=label;
   }
-  makeButton('去春天','#3a7d44',-6.6,-8.6,function(){ lon=315; render(); });
-  makeButton('去夏天','#c2552b',-1.7,-8.6,function(){ lon=90; render(); });
-  makeButton('去秋天','#a87b08',3.2,-8.6,function(){ lon=180; render(); });
-  makeButton('去冬天','#2f4a67',8.1,-8.6,function(){ lon=270; render(); });
-  var gameBtn=makeButton('🎯 找节气','#5b4a8a',13,-8.6,function(){
+  makeButton('去春天','#3a7d44',-5.4,-7,function(){ lon=315; render(); });
+  makeButton('去夏天','#c2552b',-1.8,-7,function(){ lon=90; render(); });
+  makeButton('去秋天','#a87b08',1.8,-7,function(){ lon=180; render(); });
+  makeButton('去冬天','#2f4a67',5.4,-7,function(){ lon=270; render(); });
+  var gameBtn=makeButton('🎯 找节气','#5b4a8a',9,-7,function(){
     target=ST_TERMS[Math.floor(Math.random()*24)];
     relabel(gameBtn,'到「'+target.name+'」点我');
   });
@@ -610,10 +627,10 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
   function resize(){
     var w=box.clientWidth, h=box.clientHeight;
     renderer.setSize(w,h); camera.aspect=w/h;
-    if(w/h<1){ camDist=42; panel.position.set(0,-12.9,2); panel.rotation.y=0; panel.scale.set(0.95,0.95,1);
-      buttons.forEach(function(b,i){ b.position.x=[-7,0,7,-7,0,7][i]; b.userData.baseY=i<3?-19.2:-21.4; b.scale.set(0.92,0.92,1); });
-    } else { camDist=34; panel.position.set(15.4,1.2,-3); panel.rotation.y=-0.32; panel.scale.set(1.12,1.12,1);
-      buttons.forEach(function(b,i){ b.position.x=[-11.5,-6.6,-1.7,3.2,8.1,13][i]; b.userData.baseY=-8.6; b.scale.set(1,1,1); });
+    if(w/h<1){ camDist=42; panel.position.set(0,-4.1,-24); panel.scale.set(0.56,0.56,1);
+      buttons.forEach(function(b,i){ b.position.x=[-3.4,0,3.4,-3.4,0,3.4][i]; b.userData.baseY=i<3?-7.4:-8.7; b.scale.set(0.64,0.64,1); });
+    } else { camDist=34; panel.position.set(8.4,0.7,-22); panel.scale.set(1.02,1.02,1);
+      buttons.forEach(function(b,i){ b.position.x=[-9,-5.4,-1.8,1.8,5.4,9][i]; b.userData.baseY=-7; b.scale.set(0.8,0.8,1); });
     }
     camera.updateProjectionMatrix(); placeCamera();
   }
@@ -631,19 +648,29 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
   renderer.domElement.addEventListener('pointerdown', function(e){
     downX=lastX=e.clientX; downY=lastY=e.clientY; setPointer(e);
     var hitBtn=raycaster.intersectObjects(buttons)[0];
-    var hitEarth=raycaster.intersectObject(earth)[0];
+    var hitEarth=raycaster.intersectObject(earthHit)[0];
     if(hitBtn){ mode='button'; downBtn=hitBtn.object; }
     else if(hitEarth){ mode='earth'; playing=false; relabel(playBtn,'▶ 播放一整年'); }
     else mode='camera';
     renderer.domElement.setPointerCapture(e.pointerId);
   });
   renderer.domElement.addEventListener('pointermove', function(e){
-    if(!mode) return;
+    e.preventDefault();
+    if(!mode){
+      setPointer(e);
+      var hb=raycaster.intersectObjects(buttons)[0];
+      buttons.forEach(function(b){ var sc=(camera.aspect<1?0.64:0.8)*(hb&&hb.object===b?1.1:1); b.scale.set(sc,sc,1); });
+      renderer.domElement.style.cursor=hb?'pointer':'grab';
+      return;
+    }
     if(mode==='earth'){
       setPointer(e);
       var plane=new THREE.Plane(new THREE.Vector3(0,1,0),0), pt=new THREE.Vector3();
-      if(raycaster.ray.intersectPlane(plane,pt)){
-        lon=Math.atan2(pt.z,pt.x)*180/Math.PI; render();
+      if(raycaster.ray.intersectPlane(plane,pt) && pt.length()>2){
+        var want=Math.atan2(pt.z,pt.x)*180/Math.PI;
+        var delta=((want-lon+540)%360)-180;
+        delta=Math.max(-14,Math.min(14,delta));
+        lon+=delta; render();
       }
     } else if(mode==='camera'){
       camTheta-=(e.clientX-lastX)*0.005;
@@ -666,8 +693,8 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
     if(playing){ lon+=0.55; render(); }
     earth.rotateY(0.01);
     corona.material.opacity=0.88+Math.sin(t*2.2)*0.08;
-    panel.position.y=(camera.aspect<1?-12.9:1.2)+Math.sin(t*0.8)*0.18;
-    buttons.forEach(function(b,i){ b.position.y=b.userData.baseY+Math.sin(t*1.4+i)*0.07; });
+    panel.position.y=(camera.aspect<1?-4.1:0.7)+Math.sin(t*0.8)*0.07;
+    buttons.forEach(function(b,i){ b.position.y=b.userData.baseY+Math.sin(t*1.4+i)*0.03; });
     renderer.render(scene,camera);
   })();
 
