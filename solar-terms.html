@@ -96,6 +96,11 @@ image: /assets/image/A%20%E6%B4%92%E9%87%91%E5%AE%A3%E7%BA%B8%E5%88%86%E4%BA%AB%
 .st-game-msg{text-align:center;min-height:1.7em;font-size:1.05rem;color:var(--st-ink);margin:.5rem 0 0}
 .st-hint{text-align:center;color:var(--st-2);font-size:.9rem;margin:.4rem 0 0}
 @media(max-width:860px){.st-play-grid{grid-template-columns:1fr}.st-play{padding:1.1rem}}
+
+.st-cosmos{margin:1.8rem 0;border-radius:18px;overflow:hidden;background:#05070f;box-shadow:0 18px 50px rgba(20,16,40,.35)}
+#st-3d{width:100%;height:min(78vh,720px);min-height:520px;display:block;touch-action:none;cursor:grab}
+.st-cosmos-hint{text-align:center;color:#8fa3c7;background:#05070f;margin:0;padding:.2rem 1rem 1rem;font-size:.92rem;letter-spacing:.08em}
+@media(max-width:640px){#st-3d{height:76vh;min-height:560px}}
 </style>
 
 <div class="st-wrap">
@@ -106,43 +111,10 @@ image: /assets/image/A%20%E6%B4%92%E9%87%91%E5%AE%A3%E7%BA%B8%E5%88%86%E4%BA%AB%
   </header>
 
 
-  <section class="st-play" aria-label="地球公转互动">
-    <h2 class="st-play-title">地球绕太阳跑一圈，就是一年</h2>
-    <div class="st-steps">
-      <span><b>①</b> 太阳在中间，基本不动</span>
-      <span><b>②</b> 地球绕着太阳跑圈</span>
-      <span><b>③</b> 跑到不同位置，季节就不一样</span>
-    </div>
-    <div class="st-play-grid">
-      <div>
-        <canvas id="st-orbit" width="920" height="920" aria-label="拖动地球绕太阳运行"></canvas>
-        <p class="st-hint">用手指或鼠标，拖着地球绕太阳跑；也可以点下面的播放键</p>
-      </div>
-      <div class="st-panel">
-        <div class="st-panel-scene" id="st-scene">❄️</div>
-        <div class="st-panel-name" id="st-now-name">—</div>
-        <p class="st-panel-kid" id="st-kid"></p>
-        <p class="st-panel-meta" id="st-now-meta"></p>
-        <div class="st-bars">
-          <div class="st-bar-row"><label>白天长短</label><div class="st-bar"><i id="st-bar-day" style="background:#e8a33d"></i></div><span id="st-day-txt"></span></div>
-          <div class="st-bar-row"><label>冷热</label><div class="st-bar"><i id="st-bar-temp" style="background:#c2552b"></i></div><span id="st-temp-txt"></span></div>
-        </div>
-        <p class="st-panel-meta" id="st-axis-note"></p>
-      </div>
-    </div>
-    <div class="st-controls">
-      <button class="st-btn main" id="st-play-btn">▶ 播放一整年</button>
-      <button class="st-btn season" data-lon="315" style="background:#3a7d44">去春天</button>
-      <button class="st-btn season" data-lon="90" style="background:#c2552b">去夏天</button>
-      <button class="st-btn season" data-lon="180" style="background:#b8860b">去秋天</button>
-      <button class="st-btn season" data-lon="270" style="background:#2f4a67">去冬天</button>
-    </div>
-    <div class="st-controls"><input type="range" id="st-slider" min="0" max="359" step="1" aria-label="拖动地球位置"></div>
-    <div class="st-controls">
-      <button class="st-btn" id="st-game-btn">🎯 挑战：找节气</button>
-      <button class="st-btn" id="st-game-check" style="display:none">我到啦！</button>
-    </div>
-    <p class="st-game-msg" id="st-game-msg"></p>
+
+  <section class="st-cosmos" aria-label="地球公转三维互动">
+    <div id="st-3d"></div>
+    <p class="st-cosmos-hint">拖地球绕太阳跑 · 拖空白处转视角 · 点空间里的按钮 · 地球跑到不同位置，季节就不一样</p>
   </section>
 
   <nav class="st-nav" aria-label="节气导航">
@@ -305,6 +277,8 @@ image: /assets/image/A%20%E6%B4%92%E9%87%91%E5%AE%A3%E7%BA%B8%E5%88%86%E4%BA%AB%
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script>
 var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, "meaning": "春之始也。东风送暖，大地开始解冻，万物复苏的序幕拉开。", "hou": ["东风解冻", "蛰虫始振", "鱼陟负冰"], "customs": "迎春、鞭春牛、咬春（吃春饼、萝卜）", "food": "春饼、春卷、萝卜", "poem": "春风如贵客，一到便繁华。", "src": "袁枚《春风》", "color": "#3a7d44"}, {"name": "雨水", "m": 2, "d": 19, "season": "春", "lon": 330, "meaning": "降雨开始，雨量渐增。冰雪融化，草木萌动，春意渐浓。", "hou": ["獭祭鱼", "候雁北", "草木萌动"], "customs": "回娘家、拉保保（川西）、占稻色", "food": "龙须饼、罐罐肉", "poem": "好雨知时节，当春乃发生。", "src": "杜甫《春夜喜雨》", "color": "#3a7d44"}, {"name": "惊蛰", "m": 3, "d": 5, "season": "春", "lon": 345, "meaning": "春雷乍动，惊醒蛰伏的昆虫。桃花始开，万物生机盎然。", "hou": ["桃始华", "仓庚鸣", "鹰化为鸠"], "customs": "祭白虎、打小人（粤）、蒙鼓皮", "food": "梨、炒豆", "poem": "微雨众卉新，一雷惊蛰始。", "src": "韦应物《观田家》", "color": "#3a7d44"}, {"name": "春分", "m": 3, "d": 20, "season": "春", "lon": 0, "meaning": "昼夜平分，寒暑平衡。燕子北归，雷声始发，春意正中。", "hou": ["玄鸟至", "雷乃发声", "始电"], "customs": "竖蛋、祭日、送春牛图、粘雀子嘴", "food": "春菜、驴打滚", "poem": "日月阳阴两均天，玄鸟不辞桃花寒。", "src": "长卿《春分》", "color": "#3a7d44"}, {"name": "清明", "m": 4, "d": 4, "season": "春", "lon": 15, "meaning": "气清景明，万物皆显。既是节气也是节日，扫墓踏青两相宜。", "hou": ["桐始华", "田鼠化为鴽", "虹始见"], "customs": "扫墓祭祖、踏青、插柳、放风筝", "food": "青团、馓子", "poem": "清明时节雨纷纷，路上行人欲断魂。", "src": "杜牧《清明》", "color": "#3a7d44"}, {"name": "谷雨", "m": 4, "d": 20, "season": "春", "lon": 30, "meaning": "雨生百谷。春雨滋润，秧苗初插，牡丹盛开，春季最后一个节气。", "hou": ["萍始生", "鸣鸠拂其羽", "戴胜降于桑"], "customs": "祭仓颉、赏牡丹、喝谷雨茶、走谷雨", "food": "谷雨茶、香椿", "poem": "正好清明连谷雨，一杯香茗坐其间。", "src": "蔡云《咏谷雨》", "color": "#3a7d44"}, {"name": "立夏", "m": 5, "d": 5, "season": "夏", "lon": 45, "meaning": "夏之始也。万物繁茂，蝼蛄鸣叫，蚯蚓出土，暑气渐生。", "hou": ["螻蝈鸣", "蚯蚓出", "王瓜生"], "customs": "迎夏、称人、斗蛋、挂蛋", "food": "立夏饭、乌米饭、蚕豆", "poem": "绿树阴浓夏日长，楼台倒影入池塘。", "src": "高骈《山亭夏日》", "color": "#c2552b"}, {"name": "小满", "m": 5, "d": 21, "season": "夏", "lon": 60, "meaning": "麦类等夏熟作物籽粒开始饱满，但尚未成熟，故称小满。", "hou": ["苦菜秀", "靡草死", "麦秋至"], "customs": "祭车神、祈蚕节、抢水", "food": "苦菜、枇杷", "poem": "小满天逐热，温风沐麦圆。", "src": "欧阳修《小满》", "color": "#c2552b"}, {"name": "芒种", "m": 6, "d": 5, "season": "夏", "lon": 75, "meaning": "有芒的麦子快收，有芒的稻子可种。农事最繁忙的时节。", "hou": ["螳螂生", "鵙始鸣", "反舌无声"], "customs": "送花神、安苗、打泥巴仗", "food": "青梅、煮梅", "poem": "时雨及芒种，四野皆插秧。", "src": "陆游《时雨》", "color": "#c2552b"}, {"name": "夏至", "m": 6, "d": 21, "season": "夏", "lon": 90, "meaning": "北半球白昼最长。阳气至极，阴气始生，鹿角脱落，蝉鸣始盛。", "hou": ["鹿角解", "蜩始鸣", "半夏生"], "customs": "祭神祀祖、消夏避伏", "food": "夏至面、凉面", "poem": "昼晷已云极，宵漏自此长。", "src": "韦应物《夏至避暑北池》", "color": "#c2552b"}, {"name": "小暑", "m": 7, "d": 7, "season": "夏", "lon": 105, "meaning": "暑气渐盛，尚未最热。温风至，蟋蟀避暑，鹰学习搏击。", "hou": ["温风至", "蟋蟀居壁", "鹰始鸷"], "customs": "食新、晒伏、游伏", "food": "莲藕、黄鳝、绿豆汤", "poem": "倏忽温风至，因循小暑来。", "src": "元稹《小暑六月节》", "color": "#c2552b"}, {"name": "大暑", "m": 7, "d": 22, "season": "夏", "lon": 120, "meaning": "一年最热时节。腐草化萤，土润溽暑，暴雨时行，湿热交蒸。", "hou": ["腐草为萤", "土润溽暑", "大雨时行"], "customs": "送大暑船、晒伏姜、喝伏茶", "food": "仙草、伏姜、荔枝", "poem": "赤日几时过，清风无处寻。", "src": "曾几《大暑》", "color": "#c2552b"}, {"name": "立秋", "m": 8, "d": 7, "season": "秋", "lon": 135, "meaning": "秋之始也。凉风至，白露生，寒蝉鸣，暑气渐收，收获将至。", "hou": ["凉风至", "白露降", "寒蝉鸣"], "customs": "贴秋膘、啃秋、晒秋", "food": "西瓜、茄子、肉", "poem": "不期朱夏尽，凉吹暗迎秋。", "src": "元稹《立秋七月节》", "color": "#b8860b"}, {"name": "处暑", "m": 8, "d": 23, "season": "秋", "lon": 150, "meaning": "暑气至此而止。老鹰祭鸟，天地始肃，稻谷成熟，秋意渐显。", "hou": ["鹰乃祭鸟", "天地始肃", "禾乃登"], "customs": "放河灯、开渔节、拜土地爷", "food": "鸭子、百合、莲子", "poem": "处暑无三日，新凉直万金。", "src": "苏泂《长江二首》", "color": "#b8860b"}, {"name": "白露", "m": 9, "d": 7, "season": "秋", "lon": 165, "meaning": "天气转凉，露凝而白。鸿雁南飞，燕子归去，秋意渐深。", "hou": ["鸿雁来", "玄鸟归", "群鸟养羞"], "customs": "收清露、酿米酒、祭禹王", "food": "白露茶、番薯、龙眼", "poem": "蒹葭苍苍，白露为霜。", "src": "《诗经·蒹葭》", "color": "#b8860b"}, {"name": "秋分", "m": 9, "d": 23, "season": "秋", "lon": 180, "meaning": "昼夜再次平分。雷声收敛，蛰虫筑巢，桂花飘香，丰收时节。", "hou": ["雷始收声", "蛰虫坯户", "水始涸"], "customs": "祭月、竖蛋、吃秋菜、送秋牛", "food": "秋菜、汤圆", "poem": "金气秋分，风清露冷秋期半。", "src": "谢逸《点绛唇》", "color": "#b8860b"}, {"name": "寒露", "m": 10, "d": 8, "season": "秋", "lon": 195, "meaning": "露水更凉，将凝结为霜。鸿雁南迁，菊花盛开，深秋已至。", "hou": ["鸿雁来宾", "雀入大水为蛤", "菊有黄华"], "customs": "登高、赏菊、饮菊花酒", "food": "芝麻、螃蟹、菊花茶", "poem": "袅袅凉风动，凄凄寒露零。", "src": "白居易《池上》", "color": "#b8860b"}, {"name": "霜降", "m": 10, "d": 23, "season": "秋", "lon": 210, "meaning": "天气渐冷，开始降霜。草木黄落，蛰虫伏藏，秋季最后一个节气。", "hou": ["豺乃祭兽", "草木黄落", "蛰虫咸俯"], "customs": "赏菊、扫墓、吃柿子", "food": "柿子、牛肉、萝卜", "poem": "霜降水返壑，风落木归山。", "src": "白居易《岁晚》", "color": "#b8860b"}, {"name": "立冬", "m": 11, "d": 7, "season": "冬", "lon": 225, "meaning": "冬之始也。水始结冰，地始冻结，万物收藏，休养生息。", "hou": ["水始冰", "地始冻", "雉入大水为蜃"], "customs": "迎冬、补冬、贺冬", "food": "饺子、羊肉、生葱", "poem": "冻笔新诗懒写，寒炉美酒时温。", "src": "李白《立冬》", "color": "#2f4a67"}, {"name": "小雪", "m": 11, "d": 22, "season": "冬", "lon": 240, "meaning": "开始降雪，雪量不大。虹藏不见，天地闭塞，寒意渐重。", "hou": ["虹藏不见", "天气上升地气下降", "闭塞而成冬"], "customs": "腌菜、晒鱼干、吃糍粑", "food": "糍粑、腊肉、刨汤", "poem": "久雨重阳后，清寒小雪前。", "src": "吕本中《小雪》", "color": "#2f4a67"}, {"name": "大雪", "m": 12, "d": 7, "season": "冬", "lon": 255, "meaning": "雪量增大，地面渐有积雪。鹖鴠不鸣，荔挺抽芽，仲冬时节。", "hou": ["鹖鴠不鸣", "虎始交", "荔挺出"], "customs": "腌肉、进补、赏雪", "food": "红薯粥、羊肉、柑橘", "poem": "大雪江南见未曾，今年方始是严凝。", "src": "陆游《大雪》", "color": "#2f4a67"}, {"name": "冬至", "m": 12, "d": 21, "season": "冬", "lon": 270, "meaning": "北半球白昼最短。阴极阳生，蚯蚓结，麋角解，水泉流动。", "hou": ["蚯蚓结", "麋角解", "水泉动"], "customs": "祭祖、吃饺子汤圆、数九", "food": "饺子、汤圆、羊肉汤", "poem": "天时人事日相催，冬至阳生春又来。", "src": "杜甫《小至》", "color": "#2f4a67"}, {"name": "小寒", "m": 1, "d": 5, "season": "冬", "lon": 285, "meaning": "寒气渐盛，尚未极点。雁向北迁，喜鹊筑巢，雉鸡鸣叫。", "hou": ["雁北乡", "鹊始巢", "雉始雊"], "customs": "探梅、冰戏、吃腊八粥", "food": "腊八粥、菜饭、糯米饭", "poem": "小寒连大吕，欢鹊垒新巢。", "src": "元稹《小寒十二月节》", "color": "#2f4a67"}, {"name": "大寒", "m": 1, "d": 20, "season": "冬", "lon": 300, "meaning": "一年最冷时节。鸡始孵卵，征鸟疾飞，水泽冰层坚厚，岁末迎新。", "hou": ["鸡始乳", "征鸟厉疾", "水泽腹坚"], "customs": "除旧布新、腌年货、尾牙祭", "food": "八宝饭、年糕、鸡汤", "poem": "大寒须守火，无事不出门。", "src": "陆游《大寒》", "color": "#2f4a67"}];
 (function(){
@@ -383,143 +357,319 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
   cs.textContent='黄经 '+cur.lon+'°'; svg.appendChild(cs);
 
 
-  // kid-friendly orbit playground
+
+  // true-3D cosmos playground (Three.js, inlined)
   var KID = {"立春": "冬天快结束了，风变暖和，小草准备发芽啦。", "雨水": "开始下小雨了，冰雪化成水，滋润土地。", "惊蛰": "轰隆隆打雷啦，睡觉的小虫子被惊醒了。", "春分": "白天和黑夜一样长，燕子飞回来啦。", "清明": "天气清清爽爽，人们去踏青、放风筝。", "谷雨": "下雨帮庄稼长大，牡丹花开得最漂亮。", "立夏": "夏天开始啦，青蛙开始呱呱叫。", "小满": "麦子肚子鼓起来了，但还没完全成熟。", "芒种": "农民伯伯最忙：收麦子，又种稻子。", "夏至": "一年里白天最长的一天，太阳晒得最厉害。", "小暑": "开始热啦，但还不是最热的时候。", "大暑": "一年里最热的时候，要多喝水、吃西瓜。", "立秋": "秋天开始啦，风里有一点点凉意。", "处暑": "暑气要走了，稻谷快成熟了。", "白露": "早上草叶上有白白的露水，天气变凉了。", "秋分": "白天和黑夜又一样长，桂花香香的。", "寒露": "露水更凉了，菊花开啦，大雁往南飞。", "霜降": "地上开始结白霜，要穿厚衣服啦。", "立冬": "冬天开始啦，水面开始结薄冰。", "小雪": "开始下小雪啦，雪花轻轻飘。", "大雪": "雪下得更大了，地上白白一片。", "冬至": "一年里白天最短的一天，吃饺子啦。", "小寒": "很冷很冷，喜鹊开始搭新窝。", "大寒": "一年里最冷的时候，过了它就快过年啦。"};
   var SCENE = {'春':'🌸','夏':'☀️','秋':'🍂','冬':'❄️'};
-  var cv=document.getElementById('st-orbit'), ctx=cv.getContext('2d');
-  var lon = cur.lon, playing=false, dragging=false;
-  var slider=document.getElementById('st-slider');
-  function nearestTerm(L){
-    var best=ST_TERMS[0], bd=999;
-    ST_TERMS.forEach(function(t){ var d=Math.abs(((t.lon-L+540)%360)-180); if(d<bd){bd=d;best=t;} });
-    return best;
+  var lon = cur.lon, playing = false, target = null, starsWon = 0;
+  function nearestTerm(L){ var best=ST_TERMS[0], bd=999;
+    ST_TERMS.forEach(function(t){ var d=Math.abs(((t.lon-L+540)%360)-180); if(d<bd){bd=d;best=t;} }); return best; }
+  function fmtDate(L){ var base=new Date(2027,11,21),
+    d=new Date(base.getTime()+(((L-270+360)%360)*1.014)*86400000);
+    return (d.getMonth()+1)+'月'+d.getDate()+'日前后'; }
+
+  var box = document.getElementById('st-3d');
+  var renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  box.appendChild(renderer.domElement);
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05070f);
+  scene.fog = new THREE.FogExp2(0x05070f, 0.0045);
+  var camera = new THREE.PerspectiveCamera(46, 1.6, 0.1, 400);
+  var camTheta = 0.0, camPhi = 1.08, camDist = 34;
+  function placeCamera(){
+    camera.position.set(
+      camDist*Math.sin(camPhi)*Math.sin(camTheta),
+      camDist*Math.cos(camPhi),
+      camDist*Math.sin(camPhi)*Math.cos(camTheta));
+    camera.lookAt(1.5, camera.aspect<1?-4.5:-0.5, 0);
   }
-  function fmtDate(L){
-    // lon 270 = Dec 21; each degree ~1.014 days
-    var base=new Date(2027,11,21), d=new Date(base.getTime()+(((L-270+360)%360)*1.014)*86400000);
-    return (d.getMonth()+1)+'月'+d.getDate()+'日前后';
+  scene.add(new THREE.AmbientLight(0x8899bb, 0.55));
+  var sunLight = new THREE.PointLight(0xffe2a8, 2.2, 0, 0);
+  scene.add(sunLight);
+
+  // starfield + milky way band
+  function makeStars(n, band){
+    var pos = new Float32Array(n*3), col = new Float32Array(n*3);
+    for (var i=0;i<n;i++){
+      var r = 90 + Math.random()*90, th = Math.random()*Math.PI*2;
+      var ph = band ? Math.PI/2 + (Math.random()+Math.random()-1)*0.22
+                    : Math.acos(2*Math.random()-1);
+      pos[i*3]   = r*Math.sin(ph)*Math.cos(th);
+      pos[i*3+1] = r*Math.cos(ph)*0.7;
+      pos[i*3+2] = r*Math.sin(ph)*Math.sin(th);
+      var c = 0.55 + Math.random()*0.45, warm = Math.random()<0.3;
+      col[i*3]=c; col[i*3+1]=c*(warm?0.85:0.92); col[i*3+2]=c*(warm?0.65:1);
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col,3));
+    return new THREE.Points(geo, new THREE.PointsMaterial({size:band?0.55:0.8, vertexColors:true, sizeAttenuation:true, transparent:true, opacity:band?0.5:0.95}));
   }
-  function draw(){
-    ctx.clearRect(0,0,920,920);
-    var cx=460, cy=460, R=320, tilt=0.62;
-    function P(deg, r){ var a=deg*Math.PI/180; return [cx+Math.cos(a)*(r||R), cy+Math.sin(a)*(r||R)*tilt]; }
-    // season arcs
-    var arcs=[[0,90,'#3a7d44','春'],[90,180,'#c2552b','夏'],[180,270,'#b8860b','秋'],[270,360,'#2f4a67','冬']];
-    arcs.forEach(function(ar){
-      ctx.beginPath();
-      for(var d=ar[0]; d<=ar[1]; d+=3){ var p=P(d); d===ar[0]?ctx.moveTo(p[0],p[1]):ctx.lineTo(p[0],p[1]); }
-      ctx.strokeStyle=ar[2]; ctx.globalAlpha=0.55; ctx.lineWidth=26; ctx.stroke(); ctx.globalAlpha=1;
-      var lp=P((ar[0]+ar[1])/2, R+64);
-      ctx.fillStyle=ar[2]; ctx.font='900 52px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText(ar[3], lp[0], lp[1]);
-    });
-    // direction arrow (counterclockwise seen from north)
-    var ap=P(lon+38), ap2=P(lon+30);
-    ctx.strokeStyle='#77694f'; ctx.fillStyle='#77694f'; ctx.lineWidth=5;
-    ctx.beginPath(); ctx.moveTo(ap2[0],ap2[1]); ctx.lineTo(ap[0],ap[1]); ctx.stroke();
-    var ang=Math.atan2(ap[1]-ap2[1], ap[0]-ap2[0]);
-    ctx.beginPath(); ctx.moveTo(ap[0],ap[1]);
-    ctx.lineTo(ap[0]-22*Math.cos(ang-0.45), ap[1]-22*Math.sin(ang-0.45));
-    ctx.lineTo(ap[0]-22*Math.cos(ang+0.45), ap[1]-22*Math.sin(ang+0.45));
-    ctx.closePath(); ctx.fill();
-    // term dots + anchor labels
-    ST_TERMS.forEach(function(t){
-      var p=P(t.lon);
-      ctx.beginPath(); ctx.arc(p[0],p[1], t.lon%90===0?9:5, 0, 7);
-      ctx.fillStyle='#fffaf0'; ctx.fill(); ctx.strokeStyle=t.color; ctx.lineWidth=3; ctx.stroke();
-      if(t.lon%90===0 && Math.abs(((t.lon-lon+540)%360)-180)>24){
-        var lp=P(t.lon, R-58);
-        ctx.fillStyle='#2e2517'; ctx.font='700 34px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-        ctx.fillText(t.name, lp[0], lp[1]);
-      }
-    });
-    // sun rays to earth
-    var ep=P(lon);
-    ctx.strokeStyle='rgba(232,163,61,0.65)'; ctx.lineWidth=4; ctx.setLineDash([10,9]);
-    [-26,0,26].forEach(function(off){
-      var dx=ep[0]-cx, dy=ep[1]-cy, len=Math.hypot(dx,dy), nx=-dy/len, ny=dx/len;
-      ctx.beginPath(); ctx.moveTo(cx+nx*off, cy+ny*off);
-      ctx.lineTo(ep[0]+nx*off*0.4, ep[1]+ny*off*0.4); ctx.stroke();
-    });
-    ctx.setLineDash([]);
-    // sun
-    var g=ctx.createRadialGradient(cx,cy,6,cx,cy,120);
-    g.addColorStop(0,'#ffe9a8'); g.addColorStop(0.5,'#e8a33d'); g.addColorStop(1,'rgba(232,163,61,0)');
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,120,0,7); ctx.fill();
-    ctx.fillStyle='#e0951f'; ctx.beginPath(); ctx.arc(cx,cy,52,0,7); ctx.fill();
-    ctx.fillStyle='#fff7e0'; ctx.font='900 44px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('太阳', cx, cy+2);
-    // earth with fixed-tilt axis
-    var eg=ctx.createRadialGradient(ep[0]-14,ep[1]-14,4,ep[0],ep[1],46);
-    eg.addColorStop(0,'#cfeaff'); eg.addColorStop(0.6,'#5aa7c7'); eg.addColorStop(1,'#2f6f8f');
-    ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(ep[0],ep[1],44,0,7); ctx.fill();
-    ctx.fillStyle='#4c9a5f';
-    [[-14,-8,15],[12,10,12],[16,-16,9]].forEach(function(b){
-      ctx.beginPath(); ctx.arc(ep[0]+b[0],ep[1]+b[1],b[2],0,7); ctx.fill();
-    });
-    ctx.strokeStyle='#2f4a67'; ctx.lineWidth=5; ctx.lineCap='round';
-    ctx.beginPath(); ctx.moveTo(ep[0]-24,ep[1]+58); ctx.lineTo(ep[0]+24,ep[1]-58); ctx.stroke();
-    ctx.fillStyle='#b3352b'; ctx.beginPath(); ctx.arc(ep[0]+24,ep[1]-58,8,0,7); ctx.fill();
-    ctx.fillStyle='#2e2517'; ctx.font='700 30px serif';
-    ctx.fillText('北', ep[0]+52, ep[1]-62);
-    ctx.font='700 32px serif';
-    var t=nearestTerm(lon);
-    ctx.fillText('地球 · '+t.name, ep[0], ep[1]+86);
+  scene.add(makeStars(1600,false)); scene.add(makeStars(2200,true));
+  // nebula glows
+  function glowSprite(color, scale, opacity){
+    var c=document.createElement('canvas'); c.width=c.height=256;
+    var g=c.getContext('2d'), gr=g.createRadialGradient(128,128,4,128,128,128);
+    gr.addColorStop(0,color); gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gr; g.fillRect(0,0,256,256);
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), transparent:true, opacity:opacity, depthWrite:false}));
+    sp.scale.set(scale,scale,1); return sp;
   }
+  var neb1=glowSprite('rgba(90,70,180,0.55)',90,0.5); neb1.position.set(-55,22,-80); scene.add(neb1);
+  var neb2=glowSprite('rgba(30,110,150,0.5)',80,0.45); neb2.position.set(60,-18,-85); scene.add(neb2);
+  var neb3=glowSprite('rgba(180,70,90,0.4)',60,0.4); neb3.position.set(20,38,-90); scene.add(neb3);
+
+  var R = 10;
+  // season orbit arcs (tubes)
+  var arcs=[[0,90,0x3a7d44,'春'],[90,180,0xc2552b,'夏'],[180,270,0xb8860b,'秋'],[270,360,0x4a6f96,'冬']];
+  arcs.forEach(function(ar){
+    var pts=[];
+    for(var d=ar[0]; d<=ar[1]; d+=4){ var a=d*Math.PI/180; pts.push(new THREE.Vector3(Math.cos(a)*R,0,Math.sin(a)*R)); }
+    var tube=new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.09, 8, false),
+      new THREE.MeshBasicMaterial({color:ar[2], transparent:true, opacity:0.9}));
+    scene.add(tube);
+  });
+  function textSprite(text, size, color, weight){
+    var c=document.createElement('canvas'); c.width=512; c.height=192;
+    var g=c.getContext('2d'); g.font=(weight||'700')+' 96px "Songti SC","Noto Serif SC",serif';
+    g.textAlign='center'; g.textBaseline='middle';
+    g.shadowColor='rgba(0,0,0,0.9)'; g.shadowBlur=14;
+    g.fillStyle=color; g.fillText(text,256,100);
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false}));
+    sp.scale.set(size, size*0.375, 1); return sp;
+  }
+  arcs.forEach(function(ar){
+    var a=(ar[0]+ar[1])/2*Math.PI/180;
+    var sp=textSprite(ar[3], 3.4, '#'+ar[2].toString(16).padStart(6,'0'), '900');
+    sp.position.set(Math.cos(a)*(R+2.6), 0.4, Math.sin(a)*(R+2.6)); scene.add(sp);
+  });
+  ST_TERMS.forEach(function(t){
+    var a=t.lon*Math.PI/180;
+    var dot=new THREE.Mesh(new THREE.SphereGeometry(t.lon%90===0?0.22:0.13,16,16),
+      new THREE.MeshBasicMaterial({color:new THREE.Color(t.color)}));
+    dot.position.set(Math.cos(a)*R,0,Math.sin(a)*R); scene.add(dot);
+    if(t.lon%90===0){
+      var sp=textSprite(t.name, 3.1, '#f3e9d2');
+      sp.position.set(Math.cos(a)*(R-2.4), 0.5, Math.sin(a)*(R-2.4)); scene.add(sp);
+    }
+  });
+
+  // sun
+  var sun=new THREE.Mesh(new THREE.SphereGeometry(1.9,48,48),
+    new THREE.MeshBasicMaterial({color:0xffc94d}));
+  scene.add(sun);
+  var corona=glowSprite('rgba(255,180,60,0.85)',13,0.95); scene.add(corona);
+  var sunLabel=textSprite('太阳',2.6,'#ffe9a8','900'); sunLabel.position.set(0,-3.0,0); scene.add(sunLabel);
+
+  // earth (procedural texture) + fixed-tilt axis
+  function earthTexture(){
+    var c=document.createElement('canvas'); c.width=1024; c.height=512;
+    var g=c.getContext('2d');
+    var gr=g.createLinearGradient(0,0,0,512);
+    gr.addColorStop(0,'#7db8dd'); gr.addColorStop(0.5,'#2f7fb8'); gr.addColorStop(1,'#7db8dd');
+    g.fillStyle=gr; g.fillRect(0,0,1024,512);
+    g.fillStyle='#4c9a5f';
+    [[180,150,120,70],[300,300,80,110],[520,140,150,80],[580,290,90,70],[800,180,110,90],[880,340,70,50],[90,330,60,45]].forEach(function(b){
+      for(var i=0;i<14;i++){ g.beginPath();
+        g.ellipse(b[0]+(Math.random()-0.5)*b[2], b[1]+(Math.random()-0.5)*b[3],
+          18+Math.random()*42, 12+Math.random()*28, Math.random()*3, 0, 7); g.fill(); }
+    });
+    g.fillStyle='rgba(255,255,255,0.85)';
+    g.fillRect(0,0,1024,26); g.fillRect(0,486,1024,26);
+    g.fillStyle='rgba(255,255,255,0.35)';
+    for(var i=0;i<46;i++){ g.beginPath();
+      g.ellipse(Math.random()*1024, 60+Math.random()*392, 30+Math.random()*70, 7+Math.random()*12, 0, 0, 7); g.fill(); }
+    return new THREE.CanvasTexture(c);
+  }
+  var earthGroup=new THREE.Group(); scene.add(earthGroup);
+  var axisDir=new THREE.Vector3(0, Math.cos(0.41), -Math.sin(0.41)).normalize();
+  var earth=new THREE.Mesh(new THREE.SphereGeometry(0.95,48,48),
+    new THREE.MeshPhongMaterial({map:earthTexture(), shininess:18, specular:0x335577}));
+  earth.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), axisDir);
+  earthGroup.add(earth);
+  var atmo=glowSprite('rgba(90,170,255,0.7)',4.6,0.8); earthGroup.add(atmo);
+  var axisGeo=new THREE.BufferGeometry().setFromPoints(
+    [axisDir.clone().multiplyScalar(-1.9), axisDir.clone().multiplyScalar(1.9)]);
+  earthGroup.add(new THREE.Line(axisGeo, new THREE.LineBasicMaterial({color:0xffd9d9})));
+  var northDot=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,16), new THREE.MeshBasicMaterial({color:0xff4444}));
+  northDot.position.copy(axisDir.clone().multiplyScalar(1.9)); earthGroup.add(northDot);
+  var northLabel=textSprite('北',1.5,'#ffb3b3','900');
+  northLabel.position.copy(axisDir.clone().multiplyScalar(2.7)); earthGroup.add(northLabel);
+  var earthLabel=textSprite('地球',2.4,'#cfeaff','900');
+  earthLabel.position.set(0,-2.1,0); earthGroup.add(earthLabel);
+
+  // sun rays line
+  var rayGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
+  var ray=new THREE.Line(rayGeo, new THREE.LineDashedMaterial({color:0xffcf7a, dashSize:0.7, gapSize:0.5, transparent:true, opacity:0.85}));
+  scene.add(ray);
+
+  // ---- info panel as a 3D plane with dynamic canvas texture ----
+  var panelCanvas=document.createElement('canvas'); panelCanvas.width=900; panelCanvas.height=980;
+  var panelTex=new THREE.CanvasTexture(panelCanvas);
+  var panel=new THREE.Mesh(new THREE.PlaneGeometry(8.6,9.35),
+    new THREE.MeshBasicMaterial({map:panelTex, transparent:true, side:THREE.DoubleSide}));
+  panel.position.set(15.6,1.2,-3); panel.rotation.y=-0.32; scene.add(panel);
+  function wrapText(g,text,x,y,maxW,lh){
+    var line='', yy=y;
+    for(var i=0;i<text.length;i++){ var test=line+text[i];
+      if(g.measureText(test).width>maxW && line){ g.fillText(line,x,yy); line=text[i]; yy+=lh; }
+      else line=test; }
+    if(line) g.fillText(line,x,yy);
+    return yy+lh;
+  }
+  function drawPanel(){
+    var t=nearestTerm(lon), g=panelCanvas.getContext('2d');
+    g.clearRect(0,0,900,980);
+    g.fillStyle='rgba(10,16,34,0.82)';
+    g.strokeStyle='rgba(184,134,11,0.9)'; g.lineWidth=4;
+    g.beginPath(); g.roundRect(14,14,872,952,44); g.fill(); g.stroke();
+    g.textAlign='center'; g.textBaseline='middle';
+    g.font='150px serif'; g.fillText(SCENE[t.season],450,150);
+    g.fillStyle='#fbf5e9'; g.font='900 170px "Songti SC","Noto Serif SC",serif';
+    g.fillText(t.name,450,330);
+    g.fillStyle='#ffe9a8'; g.font='52px "Songti SC",serif';
+    var y=wrapText(g,KID[t.name],450,478,760,72);
+    g.fillStyle='#b9c6de'; g.font='44px "Songti SC",serif';
+    g.fillText(t.season+'季 · '+fmtDate(lon)+' · 黄经 '+Math.round(lon)+'°',450,y+16);
+    g.fillText('三候：'+t.hou.join('、'),450,y+82);
+    var dayLen=12+2.8*Math.sin(lon*Math.PI/180);
+    var temp=Math.sin((lon-30)*Math.PI/180);
+    function bar(yy,label,frac,color,txt){
+      g.fillStyle='#b9c6de'; g.font='42px "Songti SC",serif'; g.textAlign='right';
+      g.fillText(label,268,yy);
+      g.fillStyle='rgba(255,255,255,0.16)';
+      g.beginPath(); g.roundRect(288,yy-22,380,44,22); g.fill();
+      g.fillStyle=color;
+      g.beginPath(); g.roundRect(288,yy-22,Math.max(44,380*frac),44,22); g.fill();
+      g.textAlign='left'; g.fillStyle='#fbf5e9'; g.fillText(txt,686,yy);
+      g.textAlign='center';
+    }
+    bar(y+172,'白天',(dayLen-8)/8,'#e8a33d','约'+dayLen.toFixed(1)+'时');
+    bar(y+248,'冷热',(temp+1)/2,'#c2552b',temp>0.6?'热':temp>0.15?'暖和':temp>-0.35?'凉快':'冷');
+    g.fillStyle='#8fa3c7'; g.font='40px "Songti SC",serif';
+    wrapText(g, (lon>0&&lon<180)?'北极红点朝向太阳：白天长、更暖和。':'北极红点背着太阳：白天短、更冷。',450,y+336,780,58);
+    panelTex.needsUpdate=true;
+  }
+
+  // ---- buttons as 3D planes ----
+  var buttons=[];
+  function makeButton(label,color,x,y,action){
+    var c=document.createElement('canvas'); c.width=512; c.height=160;
+    var g=c.getContext('2d');
+    g.fillStyle=color; g.beginPath(); g.roundRect(8,8,496,144,72); g.fill();
+    g.strokeStyle='rgba(255,255,255,0.55)'; g.lineWidth=4; g.stroke();
+    g.fillStyle='#fff'; g.font='700 62px "Songti SC",serif';
+    g.textAlign='center'; g.textBaseline='middle'; g.fillText(label,256,84);
+    var mesh=new THREE.Mesh(new THREE.PlaneGeometry(4.3,1.34),
+      new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c), transparent:true, side:THREE.DoubleSide}));
+    mesh.position.set(x,y,4); mesh.rotation.x=-0.28;
+    mesh.userData={action:action,label:label,baseY:y};
+    scene.add(mesh); buttons.push(mesh); return mesh;
+  }
+  var playBtn=makeButton('▶ 播放一整年','#b3352b',-11.5,-8.6,function(){
+    playing=!playing; relabel(playBtn, playing?'⏸ 停下来':'▶ 播放一整年'); });
+  function relabel(btn,label){
+    var c=btn.material.map.image, g=c.getContext('2d');
+    g.clearRect(0,0,512,160);
+    g.fillStyle=btn===playBtn?'#b3352b':'#8a6d1f';
+    g.beginPath(); g.roundRect(8,8,496,144,72); g.fill();
+    g.strokeStyle='rgba(255,255,255,0.55)'; g.lineWidth=4; g.stroke();
+    g.fillStyle='#fff'; g.font='700 62px "Songti SC",serif';
+    g.textAlign='center'; g.textBaseline='middle'; g.fillText(label,256,84);
+    btn.material.map.needsUpdate=true; btn.userData.label=label;
+  }
+  makeButton('去春天','#3a7d44',-6.6,-8.6,function(){ lon=315; render(); });
+  makeButton('去夏天','#c2552b',-1.7,-8.6,function(){ lon=90; render(); });
+  makeButton('去秋天','#a87b08',3.2,-8.6,function(){ lon=180; render(); });
+  makeButton('去冬天','#2f4a67',8.1,-8.6,function(){ lon=270; render(); });
+  var gameBtn=makeButton('🎯 找节气','#5b4a8a',13,-8.6,function(){
+    target=ST_TERMS[Math.floor(Math.random()*24)];
+    relabel(gameBtn,'到「'+target.name+'」点我');
+  });
+  // game check is the same button: second click checks
+  var origGame=gameBtn.userData.action;
+  gameBtn.userData.action=function(){
+    if(!target){ origGame(); return; }
+    var d=Math.abs(((target.lon-lon+540)%360)-180);
+    if(d<=8){ starsWon++; relabel(gameBtn,'⭐ +1 共'+starsWon+'星'); target=null; }
+    else relabel(gameBtn,'差一点·'+target.season+'季');
+  };
+
   function render(){
     lon=((lon%360)+360)%360;
-    var t=nearestTerm(lon);
-    document.getElementById('st-now-name').textContent=t.name;
-    document.getElementById('st-scene').textContent=SCENE[t.season];
-    document.getElementById('st-kid').textContent=KID[t.name];
-    document.getElementById('st-now-meta').innerHTML=
-      t.season+'季 · '+fmtDate(lon)+' · 太阳黄经 '+Math.round(lon)+'°<br>三候：'+t.hou.join('、')+'<br>时令食单：'+t.food;
-    var dayLen=12+2.8*Math.sin(lon*Math.PI/180);
-    document.getElementById('st-bar-day').style.width=((dayLen-8)/8*100)+'%';
-    document.getElementById('st-day-txt').textContent='约'+dayLen.toFixed(1)+'小时';
-    var temp=Math.sin((lon-30)*Math.PI/180);
-    document.getElementById('st-bar-temp').style.width=((temp+1)/2*100)+'%';
-    document.getElementById('st-temp-txt').textContent=temp>0.6?'热':temp>0.15?'暖和':temp>-0.35?'凉快':'冷';
-    document.getElementById('st-axis-note').textContent=
-      lon>0&&lon<180 ? '看地球的红点（北极）：现在它朝向太阳，我们这边白天长、更暖和。'
-                     : '看地球的红点（北极）：现在它背着太阳，我们这边白天短、更冷。';
-    slider.value=Math.round(lon);
-    draw();
+    var a=lon*Math.PI/180;
+    earthGroup.position.set(Math.cos(a)*R,0,Math.sin(a)*R);
+    rayGeo.setFromPoints([new THREE.Vector3(0,0,0), earthGroup.position.clone()]);
+    ray.computeLineDistances();
+    drawPanel();
   }
   window.__stSet=function(L){ lon=L; render(); };
-  slider.addEventListener('input', function(){ playing=false; playBtn.textContent='▶ 播放一整年'; lon=+slider.value; render(); });
-  var playBtn=document.getElementById('st-play-btn');
-  playBtn.onclick=function(){ playing=!playing; playBtn.textContent=playing?'⏸ 停下来看看':'▶ 播放一整年'; };
-  document.querySelectorAll('.st-btn.season').forEach(function(b){
-    b.onclick=function(){ playing=false; playBtn.textContent='▶ 播放一整年'; lon=+b.getAttribute('data-lon'); render(); };
-  });
-  function pointerLon(e){
-    var r=cv.getBoundingClientRect();
-    var x=(e.clientX-r.left)/r.width*920-460, y=(e.clientY-r.top)/r.height*920-460;
-    return Math.atan2(y/0.62, x)*180/Math.PI;
+
+  function resize(){
+    var w=box.clientWidth, h=box.clientHeight;
+    renderer.setSize(w,h); camera.aspect=w/h;
+    if(w/h<1){ camDist=42; panel.position.set(0,-12.9,2); panel.rotation.y=0; panel.scale.set(0.95,0.95,1);
+      buttons.forEach(function(b,i){ b.position.x=[-7,0,7,-7,0,7][i]; b.userData.baseY=i<3?-19.2:-21.4; b.scale.set(0.92,0.92,1); });
+    } else { camDist=34; panel.position.set(15.4,1.2,-3); panel.rotation.y=-0.32; panel.scale.set(1.12,1.12,1);
+      buttons.forEach(function(b,i){ b.position.x=[-11.5,-6.6,-1.7,3.2,8.1,13][i]; b.userData.baseY=-8.6; b.scale.set(1,1,1); });
+    }
+    camera.updateProjectionMatrix(); placeCamera();
   }
-  cv.addEventListener('pointerdown', function(e){ dragging=true; playing=false; playBtn.textContent='▶ 播放一整年';
-    cv.setPointerCapture(e.pointerId); lon=pointerLon(e); render(); });
-  cv.addEventListener('pointermove', function(e){ if(dragging){ lon=pointerLon(e); render(); } });
-  cv.addEventListener('pointerup', function(){ dragging=false; });
-  (function tick(){ if(playing){ lon+=0.55; render(); } requestAnimationFrame(tick); })();
-  // game
-  var target=null, stars=0;
-  var gBtn=document.getElementById('st-game-btn'), cBtn=document.getElementById('st-game-check'),
-      gMsg=document.getElementById('st-game-msg');
-  gBtn.onclick=function(){
-    target=ST_TERMS[Math.floor(Math.random()*24)];
-    gMsg.textContent='🎯 把地球拖到「'+target.name+'」的位置（'+target.m+'月'+target.d+'日前后），再点「我到啦」！';
-    cBtn.style.display='';
-  };
-  cBtn.onclick=function(){
-    if(!target) return;
-    var d=Math.abs(((target.lon-lon+540)%360)-180);
-    if(d<=8){ stars++; gMsg.textContent='⭐ 太棒了！这就是'+target.name+'。你已经拿到 '+stars+' 颗星，再点一次挑战继续！';
-      target=null; cBtn.style.display='none'; }
-    else gMsg.textContent='还差一点点——'+target.name+'在'+target.season+'季那边，再拖一拖看看。';
-  };
-  render();
+  window.addEventListener('resize', resize); resize(); render();
+
+  // interaction: drag earth / drag camera / click buttons
+  var raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
+  var mode=null, downX=0, downY=0, lastX=0, lastY=0, downBtn=null;
+  function setPointer(e){
+    var r=renderer.domElement.getBoundingClientRect();
+    pointer.x=((e.clientX-r.left)/r.width)*2-1;
+    pointer.y=-((e.clientY-r.top)/r.height)*2+1;
+    raycaster.setFromCamera(pointer,camera);
+  }
+  renderer.domElement.addEventListener('pointerdown', function(e){
+    downX=lastX=e.clientX; downY=lastY=e.clientY; setPointer(e);
+    var hitBtn=raycaster.intersectObjects(buttons)[0];
+    var hitEarth=raycaster.intersectObject(earth)[0];
+    if(hitBtn){ mode='button'; downBtn=hitBtn.object; }
+    else if(hitEarth){ mode='earth'; playing=false; relabel(playBtn,'▶ 播放一整年'); }
+    else mode='camera';
+    renderer.domElement.setPointerCapture(e.pointerId);
+  });
+  renderer.domElement.addEventListener('pointermove', function(e){
+    if(!mode) return;
+    if(mode==='earth'){
+      setPointer(e);
+      var plane=new THREE.Plane(new THREE.Vector3(0,1,0),0), pt=new THREE.Vector3();
+      if(raycaster.ray.intersectPlane(plane,pt)){
+        lon=Math.atan2(pt.z,pt.x)*180/Math.PI; render();
+      }
+    } else if(mode==='camera'){
+      camTheta-=(e.clientX-lastX)*0.005;
+      camPhi=Math.max(0.35,Math.min(1.45,camPhi-(e.clientY-lastY)*0.004));
+      placeCamera();
+    }
+    lastX=e.clientX; lastY=e.clientY;
+  });
+  renderer.domElement.addEventListener('pointerup', function(e){
+    if(mode==='button' && downBtn && Math.hypot(e.clientX-downX,e.clientY-downY)<8){
+      downBtn.userData.action();
+    }
+    mode=null; downBtn=null;
+  });
+
+  var clock=new THREE.Clock();
+  (function animate(){
+    requestAnimationFrame(animate);
+    var t=clock.getElapsedTime();
+    if(playing){ lon+=0.55; render(); }
+    earth.rotateY(0.01);
+    corona.material.opacity=0.88+Math.sin(t*2.2)*0.08;
+    panel.position.y=(camera.aspect<1?-12.9:1.2)+Math.sin(t*0.8)*0.18;
+    buttons.forEach(function(b,i){ b.position.y=b.userData.baseY+Math.sin(t*1.4+i)*0.07; });
+    renderer.render(scene,camera);
+  })();
 
   // quiz
   var qEl=document.getElementById('st-quiz-q'), oEl=document.getElementById('st-quiz-opts'), mEl=document.getElementById('st-quiz-msg');
