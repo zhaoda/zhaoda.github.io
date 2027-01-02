@@ -69,6 +69,33 @@ image: /assets/image/A%20%E6%B4%92%E9%87%91%E5%AE%A3%E7%BA%B8%E5%88%86%E4%BA%AB%
 .st-modal-poem small{display:block;color:var(--st-2);font-size:.85rem;margin-top:.3rem}
 @media(max-width:860px){.st-grid{grid-template-columns:repeat(2,1fr)}.st-now{grid-template-columns:1fr}.st-know{grid-template-columns:1fr}}
 @media(max-width:560px){.st-grid{grid-template-columns:1fr}.st-now{padding:1.1rem}.st-season-title{font-size:1rem}}
+
+.st-play{margin:1.8rem 0;padding:1.6rem;border:1px solid var(--st-line);border-radius:14px;background:rgba(255,250,240,.65)}
+.st-play-title{text-align:center;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:900;letter-spacing:.08em;color:var(--st-ink);margin:.2rem 0 .4rem}
+.st-steps{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:.8rem 0 1.2rem}
+.st-steps span{border:1px solid var(--st-line);border-radius:999px;padding:.4rem 1rem;background:#fffaf0;font-size:.95rem}
+.st-steps b{color:var(--st-seal)}
+.st-play-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:1.4rem;align-items:center}
+#st-orbit{width:100%;max-width:560px;aspect-ratio:1;touch-action:none;cursor:grab;display:block;margin:0 auto}
+.st-panel{text-align:center}
+.st-panel-scene{font-size:4.2rem;line-height:1.1}
+.st-panel-name{font-size:clamp(2.6rem,7vw,4rem);font-weight:900;letter-spacing:.12em;text-indent:.12em;color:var(--st-ink);line-height:1.15}
+.st-panel-kid{font-size:1.15rem;line-height:1.9;max-width:24rem;margin:.5rem auto}
+.st-panel-meta{color:var(--st-2);font-size:.92rem;line-height:1.9}
+.st-bars{max-width:24rem;margin:1rem auto;text-align:left;font-size:.92rem}
+.st-bar-row{display:flex;align-items:center;gap:.6rem;margin:.45rem 0}
+.st-bar-row label{width:4.6em;flex:none;text-align:right;color:var(--st-2)}
+.st-bar{flex:1;height:.85rem;border-radius:999px;background:#eee0c2;overflow:hidden}
+.st-bar i{display:block;height:100%;border-radius:999px;transition:width .25s}
+.st-controls{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center;margin:1.2rem 0 .3rem}
+.st-btn{font:inherit;font-size:1rem;padding:.55rem 1.3rem;border-radius:999px;border:1px solid var(--st-line);background:#fffaf0;cursor:pointer}
+.st-btn:hover{border-color:var(--st-gold)}
+.st-btn.main{background:var(--st-seal);color:#fff;border-color:var(--st-seal);font-weight:700}
+.st-btn.season{color:#fff;border:none;font-weight:700}
+#st-slider{width:min(520px,86vw);accent-color:#b3352b;height:2rem}
+.st-game-msg{text-align:center;min-height:1.7em;font-size:1.05rem;color:var(--st-ink);margin:.5rem 0 0}
+.st-hint{text-align:center;color:var(--st-2);font-size:.9rem;margin:.4rem 0 0}
+@media(max-width:860px){.st-play-grid{grid-template-columns:1fr}.st-play{padding:1.1rem}}
 </style>
 
 <div class="st-wrap">
@@ -78,18 +105,44 @@ image: /assets/image/A%20%E6%B4%92%E9%87%91%E5%AE%A3%E7%BA%B8%E5%88%86%E4%BA%AB%
     <p class="st-sub">两千多年前，中国人把太阳在黄道上的位置等分二十四份，每一份十五度，就是一个节气。它不是农历，也不是气象预报，而是地球绕太阳一圈的刻度表——农事、饮食、习俗，全按这张表走。2016 年，二十四节气列入联合国教科文组织人类非物质文化遗产代表作名录。</p>
   </header>
 
-  <section class="st-now" aria-label="当前节气">
-    <div class="st-now-left">
-      <p class="st-now-label">此刻 · 正在经历</p>
-      <div class="st-now-name" id="st-now-name">—</div>
-      <p class="st-now-hou" id="st-now-hou"></p>
-      <p class="st-now-meaning" id="st-now-meaning"></p>
-      <p class="st-now-meta" id="st-now-meta"></p>
+
+  <section class="st-play" aria-label="地球公转互动">
+    <h2 class="st-play-title">地球绕太阳跑一圈，就是一年</h2>
+    <div class="st-steps">
+      <span><b>①</b> 太阳在中间，基本不动</span>
+      <span><b>②</b> 地球绕着太阳跑圈</span>
+      <span><b>③</b> 跑到不同位置，季节就不一样</span>
     </div>
-    <div class="st-canvas-box">
-      <canvas id="st-orbit" width="920" height="920" aria-label="地球公转轨道三维示意"></canvas>
-      <p class="st-canvas-hint">地球公转轨道 · 拖动可旋转 · 红点为当前节气位置</p>
+    <div class="st-play-grid">
+      <div>
+        <canvas id="st-orbit" width="920" height="920" aria-label="拖动地球绕太阳运行"></canvas>
+        <p class="st-hint">用手指或鼠标，拖着地球绕太阳跑；也可以点下面的播放键</p>
+      </div>
+      <div class="st-panel">
+        <div class="st-panel-scene" id="st-scene">❄️</div>
+        <div class="st-panel-name" id="st-now-name">—</div>
+        <p class="st-panel-kid" id="st-kid"></p>
+        <p class="st-panel-meta" id="st-now-meta"></p>
+        <div class="st-bars">
+          <div class="st-bar-row"><label>白天长短</label><div class="st-bar"><i id="st-bar-day" style="background:#e8a33d"></i></div><span id="st-day-txt"></span></div>
+          <div class="st-bar-row"><label>冷热</label><div class="st-bar"><i id="st-bar-temp" style="background:#c2552b"></i></div><span id="st-temp-txt"></span></div>
+        </div>
+        <p class="st-panel-meta" id="st-axis-note"></p>
+      </div>
     </div>
+    <div class="st-controls">
+      <button class="st-btn main" id="st-play-btn">▶ 播放一整年</button>
+      <button class="st-btn season" data-lon="315" style="background:#3a7d44">去春天</button>
+      <button class="st-btn season" data-lon="90" style="background:#c2552b">去夏天</button>
+      <button class="st-btn season" data-lon="180" style="background:#b8860b">去秋天</button>
+      <button class="st-btn season" data-lon="270" style="background:#2f4a67">去冬天</button>
+    </div>
+    <div class="st-controls"><input type="range" id="st-slider" min="0" max="359" step="1" aria-label="拖动地球位置"></div>
+    <div class="st-controls">
+      <button class="st-btn" id="st-game-btn">🎯 挑战：找节气</button>
+      <button class="st-btn" id="st-game-check" style="display:none">我到啦！</button>
+    </div>
+    <p class="st-game-msg" id="st-game-msg"></p>
   </section>
 
   <nav class="st-nav" aria-label="节气导航">
@@ -268,13 +321,6 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
   var curStart = termDate(cur, now.getFullYear()); if (curStart > now) curStart = termDate(cur, now.getFullYear()-1);
   var houIdx = Math.min(2, Math.floor((now - curStart)/86400000/5));
   if (houIdx < 0) houIdx = 0;
-  document.getElementById('st-now-name').textContent = cur.name;
-  document.getElementById('st-now-hou').textContent = '第' + '一二三'[houIdx] + '候 · ' + cur.hou[houIdx];
-  document.getElementById('st-now-meaning').textContent = cur.meaning;
-  document.getElementById('st-now-meta').innerHTML =
-    '太阳黄经 <b>' + cur.lon + '°</b> · ' + cur.m + '月' + cur.d + '日前后<br>' +
-    '下一个节气 <b>' + next.name + '</b>，还有 <b>' + days + '</b> 天<br>' +
-    '时令食单：' + cur.food;
 
   // modal
   var modal = document.getElementById('st-modal'), body = document.getElementById('st-modal-body');
@@ -336,59 +382,144 @@ var ST_TERMS = [{"name": "立春", "m": 2, "d": 4, "season": "春", "lon": 315, 
   cs.setAttribute('font-size','15'); cs.setAttribute('fill','#77694f');
   cs.textContent='黄经 '+cur.lon+'°'; svg.appendChild(cs);
 
-  // 3D orbit (canvas, hand-rolled projection)
+
+  // kid-friendly orbit playground
+  var KID = {"立春": "冬天快结束了，风变暖和，小草准备发芽啦。", "雨水": "开始下小雨了，冰雪化成水，滋润土地。", "惊蛰": "轰隆隆打雷啦，睡觉的小虫子被惊醒了。", "春分": "白天和黑夜一样长，燕子飞回来啦。", "清明": "天气清清爽爽，人们去踏青、放风筝。", "谷雨": "下雨帮庄稼长大，牡丹花开得最漂亮。", "立夏": "夏天开始啦，青蛙开始呱呱叫。", "小满": "麦子肚子鼓起来了，但还没完全成熟。", "芒种": "农民伯伯最忙：收麦子，又种稻子。", "夏至": "一年里白天最长的一天，太阳晒得最厉害。", "小暑": "开始热啦，但还不是最热的时候。", "大暑": "一年里最热的时候，要多喝水、吃西瓜。", "立秋": "秋天开始啦，风里有一点点凉意。", "处暑": "暑气要走了，稻谷快成熟了。", "白露": "早上草叶上有白白的露水，天气变凉了。", "秋分": "白天和黑夜又一样长，桂花香香的。", "寒露": "露水更凉了，菊花开啦，大雁往南飞。", "霜降": "地上开始结白霜，要穿厚衣服啦。", "立冬": "冬天开始啦，水面开始结薄冰。", "小雪": "开始下小雪啦，雪花轻轻飘。", "大雪": "雪下得更大了，地上白白一片。", "冬至": "一年里白天最短的一天，吃饺子啦。", "小寒": "很冷很冷，喜鹊开始搭新窝。", "大寒": "一年里最冷的时候，过了它就快过年啦。"};
+  var SCENE = {'春':'🌸','夏':'☀️','秋':'🍂','冬':'❄️'};
   var cv=document.getElementById('st-orbit'), ctx=cv.getContext('2d');
-  var rotY=0.6, rotX=0.9, dragging=false, lx=0, ly=0, auto=true;
-  function proj(x,y,z){
-    var cy1=Math.cos(rotY), sy1=Math.sin(rotY), cx1=Math.cos(rotX), sx1=Math.sin(rotX);
-    var X=x*cy1 - z*sy1, Z=x*sy1 + z*cy1, Y=y*cx1 - Z*sx1; Z=y*sx1 + Z*cx1;
-    var s=900/(900+Z); return [460+X*s, 460+Y*s, Z, s];
+  var lon = cur.lon, playing=false, dragging=false;
+  var slider=document.getElementById('st-slider');
+  function nearestTerm(L){
+    var best=ST_TERMS[0], bd=999;
+    ST_TERMS.forEach(function(t){ var d=Math.abs(((t.lon-L+540)%360)-180); if(d<bd){bd=d;best=t;} });
+    return best;
+  }
+  function fmtDate(L){
+    // lon 270 = Dec 21; each degree ~1.014 days
+    var base=new Date(2027,11,21), d=new Date(base.getTime()+(((L-270+360)%360)*1.014)*86400000);
+    return (d.getMonth()+1)+'月'+d.getDate()+'日前后';
   }
   function draw(){
     ctx.clearRect(0,0,920,920);
-    // orbit ring segments colored by season
-    for (var i=0;i<96;i++){
-      var a0=i/96*Math.PI*2, a1=(i+1)/96*Math.PI*2;
-      var lon=(i/96*360+360)%360;
-      var season = lon<90?'#3a7d44':lon<180?'#c2552b':lon<270?'#b8860b':'#2f4a67';
-      var p0=proj(Math.cos(a0)*330,0,Math.sin(a0)*330), p1=proj(Math.cos(a1)*330,0,Math.sin(a1)*330);
-      ctx.strokeStyle=season; ctx.globalAlpha=0.75; ctx.lineWidth=5;
-      ctx.beginPath(); ctx.moveTo(p0[0],p0[1]); ctx.lineTo(p1[0],p1[1]); ctx.stroke();
-    }
-    ctx.globalAlpha=1;
-    // term points + labels for anchors
+    var cx=460, cy=460, R=320, tilt=0.62;
+    function P(deg, r){ var a=deg*Math.PI/180; return [cx+Math.cos(a)*(r||R), cy+Math.sin(a)*(r||R)*tilt]; }
+    // season arcs
+    var arcs=[[0,90,'#3a7d44','春'],[90,180,'#c2552b','夏'],[180,270,'#b8860b','秋'],[270,360,'#2f4a67','冬']];
+    arcs.forEach(function(ar){
+      ctx.beginPath();
+      for(var d=ar[0]; d<=ar[1]; d+=3){ var p=P(d); d===ar[0]?ctx.moveTo(p[0],p[1]):ctx.lineTo(p[0],p[1]); }
+      ctx.strokeStyle=ar[2]; ctx.globalAlpha=0.55; ctx.lineWidth=26; ctx.stroke(); ctx.globalAlpha=1;
+      var lp=P((ar[0]+ar[1])/2, R+64);
+      ctx.fillStyle=ar[2]; ctx.font='900 52px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(ar[3], lp[0], lp[1]);
+    });
+    // direction arrow (counterclockwise seen from north)
+    var ap=P(lon+38), ap2=P(lon+30);
+    ctx.strokeStyle='#77694f'; ctx.fillStyle='#77694f'; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.moveTo(ap2[0],ap2[1]); ctx.lineTo(ap[0],ap[1]); ctx.stroke();
+    var ang=Math.atan2(ap[1]-ap2[1], ap[0]-ap2[0]);
+    ctx.beginPath(); ctx.moveTo(ap[0],ap[1]);
+    ctx.lineTo(ap[0]-22*Math.cos(ang-0.45), ap[1]-22*Math.sin(ang-0.45));
+    ctx.lineTo(ap[0]-22*Math.cos(ang+0.45), ap[1]-22*Math.sin(ang+0.45));
+    ctx.closePath(); ctx.fill();
+    // term dots + anchor labels
     ST_TERMS.forEach(function(t){
-      var a=t.lon*Math.PI/180;
-      var p=proj(Math.cos(a)*330,0,Math.sin(a)*330);
-      ctx.beginPath(); ctx.arc(p[0],p[1], t.name===cur.name?13:6, 0, 7);
-      ctx.fillStyle= t.name===cur.name?'#b3352b':t.color; ctx.fill();
-      ctx.strokeStyle='#fbf5e9'; ctx.lineWidth=2; ctx.stroke();
-      if (t.lon%90===0 || t.name===cur.name){
-        ctx.fillStyle='#2e2517'; ctx.font='700 30px serif'; ctx.textAlign='center';
-        ctx.fillText(t.name, p[0], p[1]-24);
+      var p=P(t.lon);
+      ctx.beginPath(); ctx.arc(p[0],p[1], t.lon%90===0?9:5, 0, 7);
+      ctx.fillStyle='#fffaf0'; ctx.fill(); ctx.strokeStyle=t.color; ctx.lineWidth=3; ctx.stroke();
+      if(t.lon%90===0 && Math.abs(((t.lon-lon+540)%360)-180)>24){
+        var lp=P(t.lon, R-58);
+        ctx.fillStyle='#2e2517'; ctx.font='700 34px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText(t.name, lp[0], lp[1]);
       }
     });
+    // sun rays to earth
+    var ep=P(lon);
+    ctx.strokeStyle='rgba(232,163,61,0.65)'; ctx.lineWidth=4; ctx.setLineDash([10,9]);
+    [-26,0,26].forEach(function(off){
+      var dx=ep[0]-cx, dy=ep[1]-cy, len=Math.hypot(dx,dy), nx=-dy/len, ny=dx/len;
+      ctx.beginPath(); ctx.moveTo(cx+nx*off, cy+ny*off);
+      ctx.lineTo(ep[0]+nx*off*0.4, ep[1]+ny*off*0.4); ctx.stroke();
+    });
+    ctx.setLineDash([]);
     // sun
-    var g=ctx.createRadialGradient(460,460,4,460,460,86);
-    g.addColorStop(0,'#ffe9a8'); g.addColorStop(0.55,'#e8a33d'); g.addColorStop(1,'rgba(232,163,61,0)');
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(460,460,86,0,7); ctx.fill();
-    ctx.fillStyle='#d98a1f'; ctx.beginPath(); ctx.arc(460,460,34,0,7); ctx.fill();
-    ctx.fillStyle='#7a4a08'; ctx.font='700 30px serif'; ctx.textAlign='center'; ctx.fillText('日',460,471);
-    // earth at current term, tilted axis
-    var a=cur.lon*Math.PI/180, ep=proj(Math.cos(a)*330,0,Math.sin(a)*330);
-    var eg=ctx.createRadialGradient(ep[0]-8,ep[1]-8,2,ep[0],ep[1],30);
-    eg.addColorStop(0,'#bfe3ff'); eg.addColorStop(1,'#2f6f8f');
-    ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(ep[0],ep[1],26,0,7); ctx.fill();
-    ctx.strokeStyle='#2f4a67'; ctx.lineWidth=3;
-    ctx.beginPath(); ctx.moveTo(ep[0]-14,ep[1]+34); ctx.lineTo(ep[0]+14,ep[1]-34); ctx.stroke();
+    var g=ctx.createRadialGradient(cx,cy,6,cx,cy,120);
+    g.addColorStop(0,'#ffe9a8'); g.addColorStop(0.5,'#e8a33d'); g.addColorStop(1,'rgba(232,163,61,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,120,0,7); ctx.fill();
+    ctx.fillStyle='#e0951f'; ctx.beginPath(); ctx.arc(cx,cy,52,0,7); ctx.fill();
+    ctx.fillStyle='#fff7e0'; ctx.font='900 44px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('太阳', cx, cy+2);
+    // earth with fixed-tilt axis
+    var eg=ctx.createRadialGradient(ep[0]-14,ep[1]-14,4,ep[0],ep[1],46);
+    eg.addColorStop(0,'#cfeaff'); eg.addColorStop(0.6,'#5aa7c7'); eg.addColorStop(1,'#2f6f8f');
+    ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(ep[0],ep[1],44,0,7); ctx.fill();
+    ctx.fillStyle='#4c9a5f';
+    [[-14,-8,15],[12,10,12],[16,-16,9]].forEach(function(b){
+      ctx.beginPath(); ctx.arc(ep[0]+b[0],ep[1]+b[1],b[2],0,7); ctx.fill();
+    });
+    ctx.strokeStyle='#2f4a67'; ctx.lineWidth=5; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(ep[0]-24,ep[1]+58); ctx.lineTo(ep[0]+24,ep[1]-58); ctx.stroke();
+    ctx.fillStyle='#b3352b'; ctx.beginPath(); ctx.arc(ep[0]+24,ep[1]-58,8,0,7); ctx.fill();
+    ctx.fillStyle='#2e2517'; ctx.font='700 30px serif';
+    ctx.fillText('北', ep[0]+52, ep[1]-62);
+    ctx.font='700 32px serif';
+    var t=nearestTerm(lon);
+    ctx.fillText('地球 · '+t.name, ep[0], ep[1]+86);
   }
-  function tick(){ if (auto && !dragging){ rotY+=0.0035; draw(); } requestAnimationFrame(tick); }
-  draw(); tick();
-  function pos(e){ var r=cv.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return [t.clientX-r.left, t.clientY-r.top]; }
-  cv.addEventListener('pointerdown', function(e){ dragging=true; auto=false; var p=pos(e); lx=p[0]; ly=p[1]; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', function(e){ if(!dragging) return; var p=pos(e);
-    rotY+=(p[0]-lx)*0.008; rotX=Math.max(0.15,Math.min(1.45,rotX+(p[1]-ly)*0.005)); lx=p[0]; ly=p[1]; draw(); });
-  cv.addEventListener('pointerup', function(){ dragging=false; setTimeout(function(){ auto=true; }, 4000); });
+  function render(){
+    lon=((lon%360)+360)%360;
+    var t=nearestTerm(lon);
+    document.getElementById('st-now-name').textContent=t.name;
+    document.getElementById('st-scene').textContent=SCENE[t.season];
+    document.getElementById('st-kid').textContent=KID[t.name];
+    document.getElementById('st-now-meta').innerHTML=
+      t.season+'季 · '+fmtDate(lon)+' · 太阳黄经 '+Math.round(lon)+'°<br>三候：'+t.hou.join('、')+'<br>时令食单：'+t.food;
+    var dayLen=12+2.8*Math.sin(lon*Math.PI/180);
+    document.getElementById('st-bar-day').style.width=((dayLen-8)/8*100)+'%';
+    document.getElementById('st-day-txt').textContent='约'+dayLen.toFixed(1)+'小时';
+    var temp=Math.sin((lon-30)*Math.PI/180);
+    document.getElementById('st-bar-temp').style.width=((temp+1)/2*100)+'%';
+    document.getElementById('st-temp-txt').textContent=temp>0.6?'热':temp>0.15?'暖和':temp>-0.35?'凉快':'冷';
+    document.getElementById('st-axis-note').textContent=
+      lon>0&&lon<180 ? '看地球的红点（北极）：现在它朝向太阳，我们这边白天长、更暖和。'
+                     : '看地球的红点（北极）：现在它背着太阳，我们这边白天短、更冷。';
+    slider.value=Math.round(lon);
+    draw();
+  }
+  window.__stSet=function(L){ lon=L; render(); };
+  slider.addEventListener('input', function(){ playing=false; playBtn.textContent='▶ 播放一整年'; lon=+slider.value; render(); });
+  var playBtn=document.getElementById('st-play-btn');
+  playBtn.onclick=function(){ playing=!playing; playBtn.textContent=playing?'⏸ 停下来看看':'▶ 播放一整年'; };
+  document.querySelectorAll('.st-btn.season').forEach(function(b){
+    b.onclick=function(){ playing=false; playBtn.textContent='▶ 播放一整年'; lon=+b.getAttribute('data-lon'); render(); };
+  });
+  function pointerLon(e){
+    var r=cv.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width*920-460, y=(e.clientY-r.top)/r.height*920-460;
+    return Math.atan2(y/0.62, x)*180/Math.PI;
+  }
+  cv.addEventListener('pointerdown', function(e){ dragging=true; playing=false; playBtn.textContent='▶ 播放一整年';
+    cv.setPointerCapture(e.pointerId); lon=pointerLon(e); render(); });
+  cv.addEventListener('pointermove', function(e){ if(dragging){ lon=pointerLon(e); render(); } });
+  cv.addEventListener('pointerup', function(){ dragging=false; });
+  (function tick(){ if(playing){ lon+=0.55; render(); } requestAnimationFrame(tick); })();
+  // game
+  var target=null, stars=0;
+  var gBtn=document.getElementById('st-game-btn'), cBtn=document.getElementById('st-game-check'),
+      gMsg=document.getElementById('st-game-msg');
+  gBtn.onclick=function(){
+    target=ST_TERMS[Math.floor(Math.random()*24)];
+    gMsg.textContent='🎯 把地球拖到「'+target.name+'」的位置（'+target.m+'月'+target.d+'日前后），再点「我到啦」！';
+    cBtn.style.display='';
+  };
+  cBtn.onclick=function(){
+    if(!target) return;
+    var d=Math.abs(((target.lon-lon+540)%360)-180);
+    if(d<=8){ stars++; gMsg.textContent='⭐ 太棒了！这就是'+target.name+'。你已经拿到 '+stars+' 颗星，再点一次挑战继续！';
+      target=null; cBtn.style.display='none'; }
+    else gMsg.textContent='还差一点点——'+target.name+'在'+target.season+'季那边，再拖一拖看看。';
+  };
+  render();
 
   // quiz
   var qEl=document.getElementById('st-quiz-q'), oEl=document.getElementById('st-quiz-opts'), mEl=document.getElementById('st-quiz-msg');
