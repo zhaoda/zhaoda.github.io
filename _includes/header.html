@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="wrap">
-    <span class="header-date"><span id="header-date">赵达的个人网站</span><span class="header-solar" id="header-solar"></span></span>
+    <span class="header-date"><span id="header-date">赵达的个人网站</span><a class="header-solar" id="header-solar" href="/solar-terms/" title="二十四节气专题" style="text-decoration:none"></a></span>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>首页</a>
       <a href="/archive/" {% if page.url == '/archive/' %}aria-current="page"{% endif %}>归档</a>
@@ -10,6 +10,7 @@
           <a href="/games/duanqiao-yeyou/" target="_blank" rel="noopener">断桥夜游 · 双鲤争月</a>
         </span>
       </span>
+      <a href="/solar-terms/" {% if page.url == '/solar-terms/' %}aria-current="page"{% endif %}>节气</a>
       <a href="/tags/" {% if page.url == '/tags/' %}aria-current="page"{% endif %}>标签</a>
       <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>关于</a>
     </nav>
